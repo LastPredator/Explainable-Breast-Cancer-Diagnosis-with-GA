@@ -1,0 +1,4452 @@
+{
+  "datasets": {
+    "wdbc": {
+      "dataset_name": "WDBC",
+      "n_samples": 569,
+      "n_features": 30,
+      "class_balance": {
+        "benign": 357,
+        "malignant": 212
+      },
+      "feature_names": [
+        "radius_mean",
+        "texture_mean",
+        "perimeter_mean",
+        "area_mean",
+        "smoothness_mean",
+        "compactness_mean",
+        "concavity_mean",
+        "concave_points_mean",
+        "symmetry_mean",
+        "fractal_dimension_mean",
+        "radius_se",
+        "texture_se",
+        "perimeter_se",
+        "area_se",
+        "smoothness_se",
+        "compactness_se",
+        "concavity_se",
+        "concave_points_se",
+        "symmetry_se",
+        "fractal_dimension_se",
+        "radius_worst",
+        "texture_worst",
+        "perimeter_worst",
+        "area_worst",
+        "smoothness_worst",
+        "compactness_worst",
+        "concavity_worst",
+        "concave_points_worst",
+        "symmetry_worst",
+        "fractal_dimension_worst"
+      ],
+      "scaler": {
+        "mean": [
+          14.166076923076936,
+          19.417692307692302,
+          92.21586813186822,
+          659.5782417582416,
+          0.09599294505494503,
+          0.1038348571428572,
+          0.08918428285714293,
+          0.04901459780219776,
+          0.18149714285714283,
+          0.0627148131868132,
+          0.4111872527472527,
+          1.2178819780219772,
+          2.9115687912087926,
+          41.27910329670334,
+          0.006895252747252745,
+          0.02532343296703297,
+          0.03201755076923077,
+          0.011690617582417585,
+          0.020426698901098918,
+          0.003766038021978021,
+          16.351514285714288,
+          25.90487912087913,
+          107.86048351648357,
+          890.5692307692316,
+          0.1320830329670329,
+          0.25552947252747266,
+          0.27516636703296693,
+          0.1154907054945055,
+          0.2913637362637367,
+          0.08412369230769234
+        ],
+        "scale": [
+          3.5751458429661915,
+          4.285935362007163,
+          24.689941486766898,
+          360.0224032546589,
+          0.014293957445666325,
+          0.05385095918959041,
+          0.0816081745789685,
+          0.03964233748792278,
+          0.027615852522021714,
+          0.006962934577614085,
+          0.2898637344353451,
+          0.5517048705229316,
+          2.1207845642782672,
+          48.33097570059748,
+          0.002851470755239647,
+          0.017604664703992863,
+          0.03169439851379008,
+          0.006282350723940197,
+          0.008301452158911845,
+          0.0026291028502456325,
+          4.895648476314662,
+          6.072847254508962,
+          34.13844252141841,
+          581.7058880535003,
+          0.023455373508121904,
+          0.15822586358561633,
+          0.21183314368274303,
+          0.06677035672401137,
+          0.06297407475727484,
+          0.01814867589980917
+        ]
+      },
+      "feature_ranges": {
+        "min": [
+          6.981,
+          9.71,
+          43.79,
+          143.5,
+          0.05263,
+          0.01938,
+          0.0,
+          0.0,
+          0.106,
+          0.04996,
+          0.1115,
+          0.3602,
+          0.757,
+          6.802,
+          0.001713,
+          0.002252,
+          0.0,
+          0.0,
+          0.007882,
+          0.0008948,
+          7.93,
+          12.02,
+          50.41,
+          185.2,
+          0.07117,
+          0.02729,
+          0.0,
+          0.0,
+          0.1565,
+          0.05504
+        ],
+        "max": [
+          28.11,
+          39.28,
+          188.5,
+          2501.0,
+          0.1634,
+          0.3454,
+          0.4268,
+          0.2012,
+          0.304,
+          0.09744,
+          2.873,
+          4.885,
+          21.98,
+          542.2,
+          0.03113,
+          0.1354,
+          0.396,
+          0.05279,
+          0.07895,
+          0.02984,
+          36.04,
+          49.54,
+          251.2,
+          4254.0,
+          0.2226,
+          1.058,
+          1.252,
+          0.291,
+          0.6638,
+          0.2075
+        ],
+        "median": [
+          13.37,
+          18.84,
+          86.24,
+          551.1,
+          0.09587,
+          0.09263,
+          0.06154,
+          0.0335,
+          0.1792,
+          0.06154,
+          0.3242,
+          1.108,
+          2.287,
+          24.53,
+          0.00638,
+          0.02045,
+          0.02589,
+          0.01093,
+          0.01873,
+          0.003187,
+          14.97,
+          25.41,
+          97.66,
+          686.5,
+          0.1313,
+          0.2119,
+          0.2267,
+          0.09993,
+          0.2822,
+          0.08004
+        ]
+      },
+      "models": {
+        "Random Forest": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.964835164835165,
+            "cv_accuracy_std": 0.014578570507056717,
+            "test_accuracy": 0.9736842105263158,
+            "fidelity": 1.0
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9780219780219781,
+            "cv_accuracy_std": 0.013900121583157714,
+            "test_accuracy": 0.9736842105263158,
+            "fidelity": 0.975,
+            "n_features_selected": 16,
+            "selected_features": [
+              "radius_mean",
+              "texture_mean",
+              "area_mean",
+              "concavity_mean",
+              "concave_points_mean",
+              "fractal_dimension_mean",
+              "area_se",
+              "concavity_se",
+              "fractal_dimension_se",
+              "radius_worst",
+              "texture_worst",
+              "area_worst",
+              "smoothness_worst",
+              "concave_points_worst",
+              "symmetry_worst",
+              "fractal_dimension_worst"
+            ],
+            "ga_history_best": [
+              0.9714285714285715,
+              0.9736263736263737,
+              0.9758241758241759,
+              0.9758241758241759,
+              0.9758241758241759,
+              0.9758241758241759,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781
+            ],
+            "ga_history_mean": [
+              0.9586813186813188,
+              0.962032967032967,
+              0.9658791208791211,
+              0.9665934065934068,
+              0.9667032967032968,
+              0.9667032967032968,
+              0.9665384615384618,
+              0.967967032967033,
+              0.9670879120879121,
+              0.968736263736264,
+              0.9686813186813188,
+              0.9697252747252747,
+              0.9685714285714286,
+              0.9690659340659341,
+              0.9696153846153848,
+              0.9694505494505495,
+              0.9682967032967035
+            ],
+            "ga_generations": 16
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "-0.68 < radius_worst <= -0.29",
+                  "weight": 0.10605980116014187
+                },
+                {
+                  "feature": "-0.64 < area_worst <= -0.36",
+                  "weight": 0.0877994575740741
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.07864472956835045
+                },
+                {
+                  "feature": "texture_mean <= -0.72",
+                  "weight": 0.07479421837370183
+                },
+                {
+                  "feature": "-0.77 < concave_points_worst <= -0.22",
+                  "weight": 0.07359678196774146
+                },
+                {
+                  "feature": "-0.48 < area_se <= -0.34",
+                  "weight": 0.040454325155265154
+                },
+                {
+                  "feature": "-0.73 < concavity_mean <= -0.36",
+                  "weight": 0.038997438906199694
+                },
+                {
+                  "feature": "-0.74 < concave_points_mean <= -0.40",
+                  "weight": 0.037209051427704594
+                },
+                {
+                  "feature": "-0.66 < area_mean <= -0.31",
+                  "weight": 0.02356015655722419
+                },
+                {
+                  "feature": "-0.54 < concavity_se <= -0.19",
+                  "weight": -0.01857807386038264
+                }
+              ],
+              "intercept": 0.39560764133229637,
+              "local_pred": 0.938145528162317,
+              "test_index": 9,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 12.54,
+                "texture_mean": 16.32,
+                "perimeter_mean": 81.25,
+                "area_mean": 476.3,
+                "smoothness_mean": 0.1158,
+                "compactness_mean": 0.1085,
+                "concavity_mean": 0.05928,
+                "concave_points_mean": 0.03279,
+                "symmetry_mean": 0.1943,
+                "fractal_dimension_mean": 0.06612,
+                "radius_se": 0.2577,
+                "texture_se": 1.095,
+                "perimeter_se": 1.566,
+                "area_se": 18.49,
+                "smoothness_se": 0.009702,
+                "compactness_se": 0.01567,
+                "concavity_se": 0.02575,
+                "concave_points_se": 0.01161,
+                "symmetry_se": 0.02801,
+                "fractal_dimension_se": 0.00248,
+                "radius_worst": 13.57,
+                "texture_worst": 21.4,
+                "perimeter_worst": 86.67,
+                "area_worst": 552.0,
+                "smoothness_worst": 0.158,
+                "compactness_worst": 0.1751,
+                "concavity_worst": 0.1889,
+                "concave_points_worst": 0.08411,
+                "symmetry_worst": 0.3155,
+                "fractal_dimension_worst": 0.07538
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.59,
+                "malignant": 0.41
+              },
+              "contributions": [
+                {
+                  "feature": "concave_points_mean > 0.63",
+                  "weight": -0.08485102781825411
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.07685122044771452
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.030909533490783243
+                },
+                {
+                  "feature": "-0.64 < symmetry_worst <= -0.14",
+                  "weight": 0.021540282733197108
+                },
+                {
+                  "feature": "-0.34 < area_se <= 0.09",
+                  "weight": 0.01712276812611169
+                },
+                {
+                  "feature": "-0.70 < fractal_dimension_worst <= -0.22",
+                  "weight": -0.01454596817744731
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": 0.011658363960576304
+                },
+                {
+                  "feature": "-0.20 < fractal_dimension_mean <= 0.52",
+                  "weight": -0.01135652857076832
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.00995667878340633
+                },
+                {
+                  "feature": "-0.04 < smoothness_worst <= 0.62",
+                  "weight": -0.007028206114234779
+                }
+              ],
+              "intercept": 0.5386764612331777,
+              "local_pred": 0.5072011535458832,
+              "test_index": 92,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 15.1,
+                "texture_mean": 16.39,
+                "perimeter_mean": 99.58,
+                "area_mean": 674.5,
+                "smoothness_mean": 0.115,
+                "compactness_mean": 0.1807,
+                "concavity_mean": 0.1138,
+                "concave_points_mean": 0.08534,
+                "symmetry_mean": 0.2001,
+                "fractal_dimension_mean": 0.06467,
+                "radius_se": 0.4309,
+                "texture_se": 1.068,
+                "perimeter_se": 2.796,
+                "area_se": 39.84,
+                "smoothness_se": 0.009006,
+                "compactness_se": 0.04185,
+                "concavity_se": 0.03204,
+                "concave_points_se": 0.02258,
+                "symmetry_se": 0.02353,
+                "fractal_dimension_se": 0.004984,
+                "radius_worst": 16.11,
+                "texture_worst": 18.33,
+                "perimeter_worst": 105.9,
+                "area_worst": 762.6,
+                "smoothness_worst": 0.1386,
+                "compactness_worst": 0.2883,
+                "concavity_worst": 0.196,
+                "concave_points_worst": 0.1423,
+                "symmetry_worst": 0.259,
+                "fractal_dimension_worst": 0.07779
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.04,
+                "malignant": 0.96
+              },
+              "contributions": [
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.11439973182127929
+                },
+                {
+                  "feature": "symmetry_worst > 0.43",
+                  "weight": 0.05879773126710234
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.036244593130118095
+                },
+                {
+                  "feature": "-0.07 < texture_worst <= 0.71",
+                  "weight": 0.0320678024878745
+                },
+                {
+                  "feature": "-0.12 < texture_mean <= 0.56",
+                  "weight": 0.02760515966938983
+                },
+                {
+                  "feature": "-0.54 < concavity_se <= -0.19",
+                  "weight": 0.0256923406863776
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.0248624896205546
+                },
+                {
+                  "feature": "fractal_dimension_mean > 0.52",
+                  "weight": -0.01264747307398759
+                },
+                {
+                  "feature": "fractal_dimension_se > 0.28",
+                  "weight": -0.010303042936856749
+                },
+                {
+                  "feature": "-0.40 < concave_points_mean <= 0.63",
+                  "weight": 0.010037063170053359
+                }
+              ],
+              "intercept": 0.3930255452533006,
+              "local_pred": 0.6997819410952059,
+              "test_index": 45,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.71,
+                "texture_mean": 20.83,
+                "perimeter_mean": 90.2,
+                "area_mean": 577.9,
+                "smoothness_mean": 0.1189,
+                "compactness_mean": 0.1645,
+                "concavity_mean": 0.09366,
+                "concave_points_mean": 0.05985,
+                "symmetry_mean": 0.2196,
+                "fractal_dimension_mean": 0.07451,
+                "radius_se": 0.5835,
+                "texture_se": 1.377,
+                "perimeter_se": 3.856,
+                "area_se": 50.96,
+                "smoothness_se": 0.008805,
+                "compactness_se": 0.03029,
+                "concavity_se": 0.02488,
+                "concave_points_se": 0.01448,
+                "symmetry_se": 0.01486,
+                "fractal_dimension_se": 0.005412,
+                "radius_worst": 17.06,
+                "texture_worst": 28.14,
+                "perimeter_worst": 110.6,
+                "area_worst": 897.0,
+                "smoothness_worst": 0.1654,
+                "compactness_worst": 0.3682,
+                "concavity_worst": 0.2678,
+                "concave_points_worst": 0.1556,
+                "symmetry_worst": 0.3196,
+                "fractal_dimension_worst": 0.1151
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.05,
+                "malignant": 0.95
+              },
+              "contributions": [
+                {
+                  "feature": "concave_points_worst > 0.70",
+                  "weight": 0.17543964436917586
+                },
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.10536869114053972
+                },
+                {
+                  "feature": "texture_worst > 0.71",
+                  "weight": 0.06909892741194756
+                },
+                {
+                  "feature": "texture_mean > 0.56",
+                  "weight": 0.06165417380613712
+                },
+                {
+                  "feature": "concavity_mean > 0.53",
+                  "weight": 0.06049703603594855
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.025998165278558805
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.02494038389046218
+                },
+                {
+                  "feature": "fractal_dimension_mean > 0.52",
+                  "weight": -0.012063467051145759
+                },
+                {
+                  "feature": "-0.40 < concave_points_mean <= 0.63",
+                  "weight": 0.010965449225036623
+                },
+                {
+                  "feature": "-0.24 < fractal_dimension_se <= 0.28",
+                  "weight": -0.008406390368565959
+                }
+              ],
+              "intercept": 0.342179877405291,
+              "local_pred": 0.8556724911433857,
+              "test_index": 47,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.77,
+                "texture_mean": 22.29,
+                "perimeter_mean": 90.63,
+                "area_mean": 588.9,
+                "smoothness_mean": 0.12,
+                "compactness_mean": 0.1267,
+                "concavity_mean": 0.1385,
+                "concave_points_mean": 0.06526,
+                "symmetry_mean": 0.1834,
+                "fractal_dimension_mean": 0.06877,
+                "radius_se": 0.6191,
+                "texture_se": 2.112,
+                "perimeter_se": 4.906,
+                "area_se": 49.7,
+                "smoothness_se": 0.0138,
+                "compactness_se": 0.03348,
+                "concavity_se": 0.04665,
+                "concave_points_se": 0.0206,
+                "symmetry_se": 0.02689,
+                "fractal_dimension_se": 0.004306,
+                "radius_worst": 16.39,
+                "texture_worst": 34.01,
+                "perimeter_worst": 111.6,
+                "area_worst": 806.9,
+                "smoothness_worst": 0.1737,
+                "compactness_worst": 0.3122,
+                "concavity_worst": 0.3809,
+                "concave_points_worst": 0.1673,
+                "symmetry_worst": 0.308,
+                "fractal_dimension_worst": 0.09333
+              }
+            }
+          ],
+          "wall_time_sec": 412.69
+        },
+        "XGBoost": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9692307692307693,
+            "cv_accuracy_std": 0.01281527888976988,
+            "test_accuracy": 0.9649122807017544,
+            "fidelity": 0.975
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9846153846153847,
+            "cv_accuracy_std": 0.005383493940182844,
+            "test_accuracy": 0.9824561403508771,
+            "fidelity": 0.95,
+            "n_features_selected": 16,
+            "selected_features": [
+              "radius_mean",
+              "perimeter_mean",
+              "area_mean",
+              "smoothness_mean",
+              "concavity_mean",
+              "concave_points_mean",
+              "symmetry_mean",
+              "fractal_dimension_mean",
+              "area_se",
+              "smoothness_se",
+              "compactness_se",
+              "concave_points_se",
+              "texture_worst",
+              "area_worst",
+              "smoothness_worst",
+              "concavity_worst"
+            ],
+            "ga_history_best": [
+              0.9714285714285715,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847,
+              0.9846153846153847
+            ],
+            "ga_history_mean": [
+              0.957857142857143,
+              0.9652747252747254,
+              0.9673626373626375,
+              0.9673626373626375,
+              0.9674175824175826,
+              0.9678571428571429,
+              0.9684065934065934,
+              0.9687362637362638,
+              0.969945054945055,
+              0.9724175824175825,
+              0.972857142857143,
+              0.9745054945054946,
+              0.973791208791209,
+              0.9757142857142858,
+              0.9751098901098902,
+              0.974945054945055,
+              0.972967032967033,
+              0.9739560439560441,
+              0.9765384615384616,
+              0.9756593406593407,
+              0.9763186813186813,
+              0.9756593406593407,
+              0.976978021978022,
+              0.9765384615384616
+            ],
+            "ga_generations": 23
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9989773035049438,
+                "malignant": 0.0010226741433143616
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.23713666669746858
+                },
+                {
+                  "feature": "-0.64 < area_worst <= -0.36",
+                  "weight": 0.17858001063293427
+                },
+                {
+                  "feature": "-0.74 < concave_points_mean <= -0.40",
+                  "weight": 0.14874655710859222
+                },
+                {
+                  "feature": "-0.74 < concavity_worst <= -0.21",
+                  "weight": 0.13202331576709936
+                },
+                {
+                  "feature": "-0.48 < area_se <= -0.34",
+                  "weight": 0.09055342785390659
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": -0.04969128577434627
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": -0.04523081468237165
+                },
+                {
+                  "feature": "-0.66 < area_mean <= -0.31",
+                  "weight": 0.03932410150549659
+                },
+                {
+                  "feature": "-0.70 < compactness_se <= -0.29",
+                  "weight": 0.02327275565605185
+                },
+                {
+                  "feature": "-0.73 < concavity_mean <= -0.36",
+                  "weight": 0.022258429367082548
+                }
+              ],
+              "intercept": 0.470976613121651,
+              "local_pred": 1.2479497772535653,
+              "test_index": 9,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 12.54,
+                "texture_mean": 16.32,
+                "perimeter_mean": 81.25,
+                "area_mean": 476.3,
+                "smoothness_mean": 0.1158,
+                "compactness_mean": 0.1085,
+                "concavity_mean": 0.05928,
+                "concave_points_mean": 0.03279,
+                "symmetry_mean": 0.1943,
+                "fractal_dimension_mean": 0.06612,
+                "radius_se": 0.2577,
+                "texture_se": 1.095,
+                "perimeter_se": 1.566,
+                "area_se": 18.49,
+                "smoothness_se": 0.009702,
+                "compactness_se": 0.01567,
+                "concavity_se": 0.02575,
+                "concave_points_se": 0.01161,
+                "symmetry_se": 0.02801,
+                "fractal_dimension_se": 0.00248,
+                "radius_worst": 13.57,
+                "texture_worst": 21.4,
+                "perimeter_worst": 86.67,
+                "area_worst": 552.0,
+                "smoothness_worst": 0.158,
+                "compactness_worst": 0.1751,
+                "concavity_worst": 0.1889,
+                "concave_points_worst": 0.08411,
+                "symmetry_worst": 0.3155,
+                "fractal_dimension_worst": 0.07538
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9270546436309814,
+                "malignant": 0.07294532656669617
+              },
+              "contributions": [
+                {
+                  "feature": "concave_points_mean > 0.63",
+                  "weight": -0.25213772645829735
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.2331264501455846
+                },
+                {
+                  "feature": "-0.74 < concavity_worst <= -0.21",
+                  "weight": 0.14335269089097577
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": -0.044607739973840495
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.03839957942723609
+                },
+                {
+                  "feature": "-0.34 < area_se <= 0.09",
+                  "weight": 0.024518317707980637
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": 0.024151601548022154
+                },
+                {
+                  "feature": "-0.04 < smoothness_worst <= 0.62",
+                  "weight": -0.022920260348794838
+                },
+                {
+                  "feature": "compactness_se > 0.38",
+                  "weight": 0.01978012418408393
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": -0.016464343494235503
+                }
+              ],
+              "intercept": 0.6525736688701507,
+              "local_pred": 0.7229732036443935,
+              "test_index": 92,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 15.1,
+                "texture_mean": 16.39,
+                "perimeter_mean": 99.58,
+                "area_mean": 674.5,
+                "smoothness_mean": 0.115,
+                "compactness_mean": 0.1807,
+                "concavity_mean": 0.1138,
+                "concave_points_mean": 0.08534,
+                "symmetry_mean": 0.2001,
+                "fractal_dimension_mean": 0.06467,
+                "radius_se": 0.4309,
+                "texture_se": 1.068,
+                "perimeter_se": 2.796,
+                "area_se": 39.84,
+                "smoothness_se": 0.009006,
+                "compactness_se": 0.04185,
+                "concavity_se": 0.03204,
+                "concave_points_se": 0.02258,
+                "symmetry_se": 0.02353,
+                "fractal_dimension_se": 0.004984,
+                "radius_worst": 16.11,
+                "texture_worst": 18.33,
+                "perimeter_worst": 105.9,
+                "area_worst": 762.6,
+                "smoothness_worst": 0.1386,
+                "compactness_worst": 0.2883,
+                "concavity_worst": 0.196,
+                "concave_points_worst": 0.1423,
+                "symmetry_worst": 0.259,
+                "fractal_dimension_worst": 0.07779
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.004448235034942627,
+                "malignant": 0.9955517649650574
+              },
+              "contributions": [
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.21958702427569202
+                },
+                {
+                  "feature": "-0.07 < texture_worst <= 0.71",
+                  "weight": 0.12052829213835307
+                },
+                {
+                  "feature": "-0.21 < concavity_worst <= 0.52",
+                  "weight": 0.1107494908034335
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": 0.06563939276862463
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.06193730093868554
+                },
+                {
+                  "feature": "-0.29 < compactness_se <= 0.38",
+                  "weight": -0.047850476765767536
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.03589251707043592
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": 0.028847604293802703
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": -0.028694336099859528
+                },
+                {
+                  "feature": "-0.40 < concave_points_mean <= 0.63",
+                  "weight": 0.014146402976451493
+                }
+              ],
+              "intercept": 0.19350276131425848,
+              "local_pred": 0.7742859737141102,
+              "test_index": 45,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.71,
+                "texture_mean": 20.83,
+                "perimeter_mean": 90.2,
+                "area_mean": 577.9,
+                "smoothness_mean": 0.1189,
+                "compactness_mean": 0.1645,
+                "concavity_mean": 0.09366,
+                "concave_points_mean": 0.05985,
+                "symmetry_mean": 0.2196,
+                "fractal_dimension_mean": 0.07451,
+                "radius_se": 0.5835,
+                "texture_se": 1.377,
+                "perimeter_se": 3.856,
+                "area_se": 50.96,
+                "smoothness_se": 0.008805,
+                "compactness_se": 0.03029,
+                "concavity_se": 0.02488,
+                "concave_points_se": 0.01448,
+                "symmetry_se": 0.01486,
+                "fractal_dimension_se": 0.005412,
+                "radius_worst": 17.06,
+                "texture_worst": 28.14,
+                "perimeter_worst": 110.6,
+                "area_worst": 897.0,
+                "smoothness_worst": 0.1654,
+                "compactness_worst": 0.3682,
+                "concavity_worst": 0.2678,
+                "concave_points_worst": 0.1556,
+                "symmetry_worst": 0.3196,
+                "fractal_dimension_worst": 0.1151
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.004281580448150635,
+                "malignant": 0.9957184195518494
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst > 0.71",
+                  "weight": 0.23320375367772295
+                },
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.2107041874703613
+                },
+                {
+                  "feature": "-0.21 < concavity_worst <= 0.52",
+                  "weight": 0.12958753569835335
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": 0.06634829384461019
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.06204854327823246
+                },
+                {
+                  "feature": "compactness_se > 0.38",
+                  "weight": -0.04174473290795007
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.03208153651195726
+                },
+                {
+                  "feature": "concavity_mean > 0.53",
+                  "weight": 0.027004071715684662
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": -0.02503263619425756
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": 0.01748576358158551
+                }
+              ],
+              "intercept": 0.16568514272601412,
+              "local_pred": 0.8773714594023142,
+              "test_index": 47,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.77,
+                "texture_mean": 22.29,
+                "perimeter_mean": 90.63,
+                "area_mean": 588.9,
+                "smoothness_mean": 0.12,
+                "compactness_mean": 0.1267,
+                "concavity_mean": 0.1385,
+                "concave_points_mean": 0.06526,
+                "symmetry_mean": 0.1834,
+                "fractal_dimension_mean": 0.06877,
+                "radius_se": 0.6191,
+                "texture_se": 2.112,
+                "perimeter_se": 4.906,
+                "area_se": 49.7,
+                "smoothness_se": 0.0138,
+                "compactness_se": 0.03348,
+                "concavity_se": 0.04665,
+                "concave_points_se": 0.0206,
+                "symmetry_se": 0.02689,
+                "fractal_dimension_se": 0.004306,
+                "radius_worst": 16.39,
+                "texture_worst": 34.01,
+                "perimeter_worst": 111.6,
+                "area_worst": 806.9,
+                "smoothness_worst": 0.1737,
+                "compactness_worst": 0.3122,
+                "concavity_worst": 0.3809,
+                "concave_points_worst": 0.1673,
+                "symmetry_worst": 0.308,
+                "fractal_dimension_worst": 0.09333
+              }
+            }
+          ],
+          "wall_time_sec": 327.63
+        },
+        "Decision Tree": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9186813186813186,
+            "cv_accuracy_std": 0.014906219743132457,
+            "test_accuracy": 0.956140350877193,
+            "fidelity": 0.925
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9692307692307693,
+            "cv_accuracy_std": 0.02014318986793777,
+            "test_accuracy": 0.9385964912280702,
+            "fidelity": 0.95,
+            "n_features_selected": 14,
+            "selected_features": [
+              "perimeter_mean",
+              "area_mean",
+              "concave_points_mean",
+              "symmetry_mean",
+              "perimeter_se",
+              "area_se",
+              "concavity_se",
+              "concave_points_se",
+              "symmetry_se",
+              "radius_worst",
+              "texture_worst",
+              "area_worst",
+              "smoothness_worst",
+              "concavity_worst"
+            ],
+            "ga_history_best": [
+              0.9516483516483516,
+              0.9560439560439562,
+              0.9560439560439562,
+              0.9582417582417582,
+              0.964835164835165,
+              0.964835164835165,
+              0.964835164835165,
+              0.964835164835165,
+              0.9670329670329672,
+              0.9670329670329672,
+              0.9670329670329672,
+              0.9670329670329672,
+              0.9670329670329672,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693,
+              0.9692307692307693
+            ],
+            "ga_history_mean": [
+              0.9306043956043956,
+              0.9374175824175823,
+              0.939065934065934,
+              0.9426373626373626,
+              0.9436263736263737,
+              0.9454945054945053,
+              0.9468131868131866,
+              0.9504395604395605,
+              0.9466483516483517,
+              0.9514835164835166,
+              0.9514285714285716,
+              0.9503846153846155,
+              0.9517582417582418,
+              0.9506593406593407,
+              0.9520879120879121,
+              0.9524175824175825,
+              0.9515384615384616,
+              0.9529670329670331,
+              0.9532417582417583,
+              0.9521978021978021,
+              0.9522527472527471,
+              0.9559340659340659,
+              0.9552747252747252,
+              0.9547802197802199
+            ],
+            "ga_generations": 23
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.29453676996859024
+                },
+                {
+                  "feature": "-0.74 < concave_points_mean <= -0.40",
+                  "weight": 0.20015178870544664
+                },
+                {
+                  "feature": "-0.68 < radius_worst <= -0.29",
+                  "weight": 0.16276624444985846
+                },
+                {
+                  "feature": "-0.12 < concave_points_se <= 0.45",
+                  "weight": 0.1103088254687274
+                },
+                {
+                  "feature": "-0.74 < concavity_worst <= -0.21",
+                  "weight": 0.08794098220218491
+                },
+                {
+                  "feature": "-0.64 < area_worst <= -0.36",
+                  "weight": 0.061009929394241456
+                },
+                {
+                  "feature": "-0.48 < area_se <= -0.34",
+                  "weight": 0.055752192251582317
+                },
+                {
+                  "feature": "-0.54 < concavity_se <= -0.19",
+                  "weight": 0.02351017346894171
+                },
+                {
+                  "feature": "perimeter_se <= -0.61",
+                  "weight": 0.023299024698736463
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": -0.02022864312724362
+                }
+              ],
+              "intercept": 0.33345555625237583,
+              "local_pred": 1.3325028437334416,
+              "test_index": 9,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 12.54,
+                "texture_mean": 16.32,
+                "perimeter_mean": 81.25,
+                "area_mean": 476.3,
+                "smoothness_mean": 0.1158,
+                "compactness_mean": 0.1085,
+                "concavity_mean": 0.05928,
+                "concave_points_mean": 0.03279,
+                "symmetry_mean": 0.1943,
+                "fractal_dimension_mean": 0.06612,
+                "radius_se": 0.2577,
+                "texture_se": 1.095,
+                "perimeter_se": 1.566,
+                "area_se": 18.49,
+                "smoothness_se": 0.009702,
+                "compactness_se": 0.01567,
+                "concavity_se": 0.02575,
+                "concave_points_se": 0.01161,
+                "symmetry_se": 0.02801,
+                "fractal_dimension_se": 0.00248,
+                "radius_worst": 13.57,
+                "texture_worst": 21.4,
+                "perimeter_worst": 86.67,
+                "area_worst": 552.0,
+                "smoothness_worst": 0.158,
+                "compactness_worst": 0.1751,
+                "concavity_worst": 0.1889,
+                "concave_points_worst": 0.08411,
+                "symmetry_worst": 0.3155,
+                "fractal_dimension_worst": 0.07538
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "concave_points_mean > 0.63",
+                  "weight": -0.3664515573805567
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.2976915003736608
+                },
+                {
+                  "feature": "-0.74 < concavity_worst <= -0.21",
+                  "weight": 0.08738350932523115
+                },
+                {
+                  "feature": "concave_points_se > 0.45",
+                  "weight": 0.08180475939552746
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.07677919936496627
+                },
+                {
+                  "feature": "symmetry_mean > 0.50",
+                  "weight": 0.05120702604847335
+                },
+                {
+                  "feature": "-0.28 < perimeter_se <= 0.22",
+                  "weight": -0.04389918810748893
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": 0.03150242052135225
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.027642258510498178
+                },
+                {
+                  "feature": "-0.34 < area_se <= 0.09",
+                  "weight": 0.02447066117220842
+                }
+              ],
+              "intercept": 0.5655578060130039,
+              "local_pred": 0.6248454794859473,
+              "test_index": 92,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 15.1,
+                "texture_mean": 16.39,
+                "perimeter_mean": 99.58,
+                "area_mean": 674.5,
+                "smoothness_mean": 0.115,
+                "compactness_mean": 0.1807,
+                "concavity_mean": 0.1138,
+                "concave_points_mean": 0.08534,
+                "symmetry_mean": 0.2001,
+                "fractal_dimension_mean": 0.06467,
+                "radius_se": 0.4309,
+                "texture_se": 1.068,
+                "perimeter_se": 2.796,
+                "area_se": 39.84,
+                "smoothness_se": 0.009006,
+                "compactness_se": 0.04185,
+                "concavity_se": 0.03204,
+                "concave_points_se": 0.02258,
+                "symmetry_se": 0.02353,
+                "fractal_dimension_se": 0.004984,
+                "radius_worst": 16.11,
+                "texture_worst": 18.33,
+                "perimeter_worst": 105.9,
+                "area_worst": 762.6,
+                "smoothness_worst": 0.1386,
+                "compactness_worst": 0.2883,
+                "concavity_worst": 0.196,
+                "concave_points_worst": 0.1423,
+                "symmetry_worst": 0.259,
+                "fractal_dimension_worst": 0.07779
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "-0.07 < texture_worst <= 0.71",
+                  "weight": 0.20170716914538345
+                },
+                {
+                  "feature": "-0.21 < concavity_worst <= 0.52",
+                  "weight": 0.11149003359685336
+                },
+                {
+                  "feature": "-0.12 < concave_points_se <= 0.45",
+                  "weight": -0.11085929336939662
+                },
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.09959792121620747
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.07243672954851528
+                },
+                {
+                  "feature": "symmetry_mean > 0.50",
+                  "weight": -0.055697179932813985
+                },
+                {
+                  "feature": "-0.40 < concave_points_mean <= 0.63",
+                  "weight": 0.053733305341466336
+                },
+                {
+                  "feature": "-0.54 < concavity_se <= -0.19",
+                  "weight": -0.0378325319167217
+                },
+                {
+                  "feature": "symmetry_se <= -0.65",
+                  "weight": -0.028841429553906513
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": 0.02176050772437852
+                }
+              ],
+              "intercept": 0.3314441952870555,
+              "local_pred": 0.658939427087021,
+              "test_index": 45,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.71,
+                "texture_mean": 20.83,
+                "perimeter_mean": 90.2,
+                "area_mean": 577.9,
+                "smoothness_mean": 0.1189,
+                "compactness_mean": 0.1645,
+                "concavity_mean": 0.09366,
+                "concave_points_mean": 0.05985,
+                "symmetry_mean": 0.2196,
+                "fractal_dimension_mean": 0.07451,
+                "radius_se": 0.5835,
+                "texture_se": 1.377,
+                "perimeter_se": 3.856,
+                "area_se": 50.96,
+                "smoothness_se": 0.008805,
+                "compactness_se": 0.03029,
+                "concavity_se": 0.02488,
+                "concave_points_se": 0.01448,
+                "symmetry_se": 0.01486,
+                "fractal_dimension_se": 0.005412,
+                "radius_worst": 17.06,
+                "texture_worst": 28.14,
+                "perimeter_worst": 110.6,
+                "area_worst": 897.0,
+                "smoothness_worst": 0.1654,
+                "compactness_worst": 0.3682,
+                "concavity_worst": 0.2678,
+                "concave_points_worst": 0.1556,
+                "symmetry_worst": 0.3196,
+                "fractal_dimension_worst": 0.1151
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst > 0.71",
+                  "weight": 0.18372354048283562
+                },
+                {
+                  "feature": "-0.21 < concavity_worst <= 0.52",
+                  "weight": 0.11474448641561324
+                },
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.11036956876981312
+                },
+                {
+                  "feature": "concave_points_se > 0.45",
+                  "weight": -0.093276113514758
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.056384051111572527
+                },
+                {
+                  "feature": "-0.40 < concave_points_mean <= 0.63",
+                  "weight": 0.04008123411670806
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": -0.036826507146995716
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": 0.019903271432618903
+                },
+                {
+                  "feature": "perimeter_se > 0.22",
+                  "weight": -0.018387016519655068
+                },
+                {
+                  "feature": "-0.06 < symmetry_mean <= 0.50",
+                  "weight": 0.017307392392105686
+                }
+              ],
+              "intercept": 0.3172835182404356,
+              "local_pred": 0.711307425780294,
+              "test_index": 47,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.77,
+                "texture_mean": 22.29,
+                "perimeter_mean": 90.63,
+                "area_mean": 588.9,
+                "smoothness_mean": 0.12,
+                "compactness_mean": 0.1267,
+                "concavity_mean": 0.1385,
+                "concave_points_mean": 0.06526,
+                "symmetry_mean": 0.1834,
+                "fractal_dimension_mean": 0.06877,
+                "radius_se": 0.6191,
+                "texture_se": 2.112,
+                "perimeter_se": 4.906,
+                "area_se": 49.7,
+                "smoothness_se": 0.0138,
+                "compactness_se": 0.03348,
+                "concavity_se": 0.04665,
+                "concave_points_se": 0.0206,
+                "symmetry_se": 0.02689,
+                "fractal_dimension_se": 0.004306,
+                "radius_worst": 16.39,
+                "texture_worst": 34.01,
+                "perimeter_worst": 111.6,
+                "area_worst": 806.9,
+                "smoothness_worst": 0.1737,
+                "compactness_worst": 0.3122,
+                "concavity_worst": 0.3809,
+                "concave_points_worst": 0.1673,
+                "symmetry_worst": 0.308,
+                "fractal_dimension_worst": 0.09333
+              }
+            }
+          ],
+          "wall_time_sec": 12.65
+        },
+        "SVM": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9714285714285713,
+            "cv_accuracy_std": 0.00538349394018279,
+            "test_accuracy": 0.9736842105263158,
+            "fidelity": 0.975
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9802197802197803,
+            "cv_accuracy_std": 0.012815278889769893,
+            "test_accuracy": 0.9736842105263158,
+            "fidelity": 0.975,
+            "n_features_selected": 17,
+            "selected_features": [
+              "radius_mean",
+              "texture_mean",
+              "area_mean",
+              "smoothness_mean",
+              "compactness_mean",
+              "concavity_mean",
+              "radius_se",
+              "smoothness_se",
+              "compactness_se",
+              "concave_points_se",
+              "symmetry_se",
+              "radius_worst",
+              "texture_worst",
+              "perimeter_worst",
+              "area_worst",
+              "smoothness_worst",
+              "symmetry_worst"
+            ],
+            "ga_history_best": [
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9780219780219781,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803
+            ],
+            "ga_history_mean": [
+              0.9642857142857142,
+              0.9685714285714286,
+              0.9726373626373628,
+              0.9720879120879122,
+              0.9734065934065935,
+              0.9732967032967034,
+              0.9741758241758243,
+              0.9757142857142858,
+              0.9741758241758243,
+              0.9760989010989011,
+              0.9750549450549452,
+              0.9752197802197802,
+              0.9756593406593407,
+              0.9752197802197802
+            ],
+            "ga_generations": 13
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9953831179799018,
+                "malignant": 0.004616882020098243
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.15163804247072446
+                },
+                {
+                  "feature": "texture_mean <= -0.72",
+                  "weight": 0.12505152235521624
+                },
+                {
+                  "feature": "-0.73 < concavity_mean <= -0.36",
+                  "weight": 0.1225032842300827
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": -0.1164603255164482
+                },
+                {
+                  "feature": "-0.61 < radius_se <= -0.29",
+                  "weight": 0.10743884437607605
+                },
+                {
+                  "feature": "-0.68 < radius_worst <= -0.29",
+                  "weight": 0.07873370812387892
+                },
+                {
+                  "feature": "-0.64 < area_worst <= -0.36",
+                  "weight": 0.07183877695796073
+                },
+                {
+                  "feature": "-0.69 < radius_mean <= -0.23",
+                  "weight": 0.06632392829990691
+                },
+                {
+                  "feature": "-0.69 < perimeter_worst <= -0.30",
+                  "weight": 0.05547801101503051
+                },
+                {
+                  "feature": "-0.66 < area_mean <= -0.31",
+                  "weight": 0.045296100426797874
+                }
+              ],
+              "intercept": 0.22879966541299168,
+              "local_pred": 0.9366415581522178,
+              "test_index": 9,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 12.54,
+                "texture_mean": 16.32,
+                "perimeter_mean": 81.25,
+                "area_mean": 476.3,
+                "smoothness_mean": 0.1158,
+                "compactness_mean": 0.1085,
+                "concavity_mean": 0.05928,
+                "concave_points_mean": 0.03279,
+                "symmetry_mean": 0.1943,
+                "fractal_dimension_mean": 0.06612,
+                "radius_se": 0.2577,
+                "texture_se": 1.095,
+                "perimeter_se": 1.566,
+                "area_se": 18.49,
+                "smoothness_se": 0.009702,
+                "compactness_se": 0.01567,
+                "concavity_se": 0.02575,
+                "concave_points_se": 0.01161,
+                "symmetry_se": 0.02801,
+                "fractal_dimension_se": 0.00248,
+                "radius_worst": 13.57,
+                "texture_worst": 21.4,
+                "perimeter_worst": 86.67,
+                "area_worst": 552.0,
+                "smoothness_worst": 0.158,
+                "compactness_worst": 0.1751,
+                "concavity_worst": 0.1889,
+                "concave_points_worst": 0.08411,
+                "symmetry_worst": 0.3155,
+                "fractal_dimension_worst": 0.07538
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9093429635894084,
+                "malignant": 0.09065703641059174
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.12881835926550683
+                },
+                {
+                  "feature": "concave_points_se > 0.45",
+                  "weight": -0.07452996176367234
+                },
+                {
+                  "feature": "compactness_se > 0.38",
+                  "weight": 0.06308298973167678
+                },
+                {
+                  "feature": "-0.64 < symmetry_worst <= -0.14",
+                  "weight": 0.05633047880460546
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": 0.04543075865949563
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": 0.03763120395892971
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": -0.0317009977159289
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": 0.023019486681419506
+                },
+                {
+                  "feature": "compactness_mean > 0.49",
+                  "weight": -0.02283611375394215
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.019994612163915324
+                }
+              ],
+              "intercept": 0.34180399891676705,
+              "local_pred": 0.5870448149487729,
+              "test_index": 92,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 15.1,
+                "texture_mean": 16.39,
+                "perimeter_mean": 99.58,
+                "area_mean": 674.5,
+                "smoothness_mean": 0.115,
+                "compactness_mean": 0.1807,
+                "concavity_mean": 0.1138,
+                "concave_points_mean": 0.08534,
+                "symmetry_mean": 0.2001,
+                "fractal_dimension_mean": 0.06467,
+                "radius_se": 0.4309,
+                "texture_se": 1.068,
+                "perimeter_se": 2.796,
+                "area_se": 39.84,
+                "smoothness_se": 0.009006,
+                "compactness_se": 0.04185,
+                "concavity_se": 0.03204,
+                "concave_points_se": 0.02258,
+                "symmetry_se": 0.02353,
+                "fractal_dimension_se": 0.004984,
+                "radius_worst": 16.11,
+                "texture_worst": 18.33,
+                "perimeter_worst": 105.9,
+                "area_worst": 762.6,
+                "smoothness_worst": 0.1386,
+                "compactness_worst": 0.2883,
+                "concavity_worst": 0.196,
+                "concave_points_worst": 0.1423,
+                "symmetry_worst": 0.259,
+                "fractal_dimension_worst": 0.07779
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.03320172377742766,
+                "malignant": 0.9667982762225722
+              },
+              "contributions": [
+                {
+                  "feature": "radius_se > 0.25",
+                  "weight": 0.18281322231940145
+                },
+                {
+                  "feature": "symmetry_worst > 0.43",
+                  "weight": 0.1611541891992005
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.11010516488594926
+                },
+                {
+                  "feature": "symmetry_se <= -0.65",
+                  "weight": 0.05100736168629457
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": 0.033600477514926085
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.030694537695867486
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.02687801273983009
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": -0.025824366203785653
+                },
+                {
+                  "feature": "compactness_mean > 0.49",
+                  "weight": 0.02345498407781275
+                },
+                {
+                  "feature": "-0.36 < concavity_mean <= 0.53",
+                  "weight": 0.023351692236192875
+                }
+              ],
+              "intercept": 0.47480139452346726,
+              "local_pred": 0.9768915698037615,
+              "test_index": 45,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.71,
+                "texture_mean": 20.83,
+                "perimeter_mean": 90.2,
+                "area_mean": 577.9,
+                "smoothness_mean": 0.1189,
+                "compactness_mean": 0.1645,
+                "concavity_mean": 0.09366,
+                "concave_points_mean": 0.05985,
+                "symmetry_mean": 0.2196,
+                "fractal_dimension_mean": 0.07451,
+                "radius_se": 0.5835,
+                "texture_se": 1.377,
+                "perimeter_se": 3.856,
+                "area_se": 50.96,
+                "smoothness_se": 0.008805,
+                "compactness_se": 0.03029,
+                "concavity_se": 0.02488,
+                "concave_points_se": 0.01448,
+                "symmetry_se": 0.01486,
+                "fractal_dimension_se": 0.005412,
+                "radius_worst": 17.06,
+                "texture_worst": 28.14,
+                "perimeter_worst": 110.6,
+                "area_worst": 897.0,
+                "smoothness_worst": 0.1654,
+                "compactness_worst": 0.3682,
+                "concavity_worst": 0.2678,
+                "concave_points_worst": 0.1556,
+                "symmetry_worst": 0.3196,
+                "fractal_dimension_worst": 0.1151
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.056554863056639045,
+                "malignant": 0.9434451369433611
+              },
+              "contributions": [
+                {
+                  "feature": "concavity_mean > 0.53",
+                  "weight": 0.24320660631394395
+                },
+                {
+                  "feature": "radius_se > 0.25",
+                  "weight": 0.19242040832854737
+                },
+                {
+                  "feature": "texture_worst > 0.71",
+                  "weight": 0.14438352388768866
+                },
+                {
+                  "feature": "texture_mean > 0.56",
+                  "weight": 0.1228564694430726
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.1122893269103131
+                },
+                {
+                  "feature": "concave_points_se > 0.45",
+                  "weight": 0.07254169765879061
+                },
+                {
+                  "feature": "compactness_se > 0.38",
+                  "weight": -0.06660927018320953
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": -0.03170706445948416
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.03004785810789132
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.02932040379546709
+                }
+              ],
+              "intercept": 0.40912632461775184,
+              "local_pred": 1.139139760614056,
+              "test_index": 47,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.77,
+                "texture_mean": 22.29,
+                "perimeter_mean": 90.63,
+                "area_mean": 588.9,
+                "smoothness_mean": 0.12,
+                "compactness_mean": 0.1267,
+                "concavity_mean": 0.1385,
+                "concave_points_mean": 0.06526,
+                "symmetry_mean": 0.1834,
+                "fractal_dimension_mean": 0.06877,
+                "radius_se": 0.6191,
+                "texture_se": 2.112,
+                "perimeter_se": 4.906,
+                "area_se": 49.7,
+                "smoothness_se": 0.0138,
+                "compactness_se": 0.03348,
+                "concavity_se": 0.04665,
+                "concave_points_se": 0.0206,
+                "symmetry_se": 0.02689,
+                "fractal_dimension_se": 0.004306,
+                "radius_worst": 16.39,
+                "texture_worst": 34.01,
+                "perimeter_worst": 111.6,
+                "area_worst": 806.9,
+                "smoothness_worst": 0.1737,
+                "compactness_worst": 0.3122,
+                "concavity_worst": 0.3809,
+                "concave_points_worst": 0.1673,
+                "symmetry_worst": 0.308,
+                "fractal_dimension_worst": 0.09333
+              }
+            }
+          ],
+          "wall_time_sec": 20.63
+        },
+        "KNN": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9670329670329672,
+            "cv_accuracy_std": 0.015540808377726327,
+            "test_accuracy": 0.956140350877193,
+            "fidelity": 0.95
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9824175824175825,
+            "cv_accuracy_std": 0.013186813186813192,
+            "test_accuracy": 0.9473684210526315,
+            "fidelity": 0.975,
+            "n_features_selected": 16,
+            "selected_features": [
+              "radius_mean",
+              "texture_mean",
+              "area_mean",
+              "smoothness_mean",
+              "concavity_mean",
+              "concave_points_mean",
+              "fractal_dimension_mean",
+              "texture_se",
+              "compactness_se",
+              "concave_points_se",
+              "symmetry_se",
+              "fractal_dimension_se",
+              "radius_worst",
+              "texture_worst",
+              "area_worst",
+              "compactness_worst"
+            ],
+            "ga_history_best": [
+              0.9736263736263735,
+              0.9758241758241759,
+              0.9758241758241759,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9802197802197803,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825,
+              0.9824175824175825
+            ],
+            "ga_history_mean": [
+              0.9604945054945055,
+              0.9658791208791209,
+              0.9671428571428571,
+              0.9692307692307693,
+              0.9709890109890111,
+              0.9708241758241758,
+              0.9704395604395606,
+              0.9728021978021978,
+              0.9709340659340662,
+              0.9735714285714288,
+              0.9731318681318684,
+              0.9742307692307695,
+              0.9741208791208791,
+              0.9743406593406594,
+              0.9753296703296706,
+              0.9753846153846155,
+              0.9732417582417583,
+              0.9716483516483517
+            ],
+            "ga_generations": 17
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.1278554967958992
+                },
+                {
+                  "feature": "-0.74 < concave_points_mean <= -0.40",
+                  "weight": 0.11616184135438552
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": -0.11368518895991203
+                },
+                {
+                  "feature": "-0.64 < area_worst <= -0.36",
+                  "weight": 0.106494566103639
+                },
+                {
+                  "feature": "texture_mean <= -0.72",
+                  "weight": 0.10539379721583508
+                },
+                {
+                  "feature": "-0.68 < radius_worst <= -0.29",
+                  "weight": 0.08867608229357327
+                },
+                {
+                  "feature": "-0.73 < concavity_mean <= -0.36",
+                  "weight": 0.0809580401964076
+                },
+                {
+                  "feature": "-0.69 < radius_mean <= -0.23",
+                  "weight": 0.06428156002791038
+                },
+                {
+                  "feature": "-0.68 < compactness_worst <= -0.25",
+                  "weight": 0.06332387076171893
+                },
+                {
+                  "feature": "-0.66 < area_mean <= -0.31",
+                  "weight": 0.05879559958951664
+                }
+              ],
+              "intercept": 0.42715936684712447,
+              "local_pred": 1.125415032226098,
+              "test_index": 9,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 12.54,
+                "texture_mean": 16.32,
+                "perimeter_mean": 81.25,
+                "area_mean": 476.3,
+                "smoothness_mean": 0.1158,
+                "compactness_mean": 0.1085,
+                "concavity_mean": 0.05928,
+                "concave_points_mean": 0.03279,
+                "symmetry_mean": 0.1943,
+                "fractal_dimension_mean": 0.06612,
+                "radius_se": 0.2577,
+                "texture_se": 1.095,
+                "perimeter_se": 1.566,
+                "area_se": 18.49,
+                "smoothness_se": 0.009702,
+                "compactness_se": 0.01567,
+                "concavity_se": 0.02575,
+                "concave_points_se": 0.01161,
+                "symmetry_se": 0.02801,
+                "fractal_dimension_se": 0.00248,
+                "radius_worst": 13.57,
+                "texture_worst": 21.4,
+                "perimeter_worst": 86.67,
+                "area_worst": 552.0,
+                "smoothness_worst": 0.158,
+                "compactness_worst": 0.1751,
+                "concavity_worst": 0.1889,
+                "concave_points_worst": 0.08411,
+                "symmetry_worst": 0.3155,
+                "fractal_dimension_worst": 0.07538
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.8,
+                "malignant": 0.2
+              },
+              "contributions": [
+                {
+                  "feature": "concave_points_mean > 0.63",
+                  "weight": -0.27149233817154256
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.1491497679292946
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": -0.10371596094618732
+                },
+                {
+                  "feature": "concave_points_se > 0.45",
+                  "weight": -0.06452080876673782
+                },
+                {
+                  "feature": "fractal_dimension_se > 0.28",
+                  "weight": 0.056798604833614284
+                },
+                {
+                  "feature": "-0.25 < compactness_worst <= 0.52",
+                  "weight": 0.043646286151069566
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": 0.03866385778306739
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": 0.03482549046595576
+                },
+                {
+                  "feature": "compactness_se > 0.38",
+                  "weight": 0.026646325309751247
+                },
+                {
+                  "feature": "-0.68 < texture_se <= -0.14",
+                  "weight": -0.024138384556767888
+                }
+              ],
+              "intercept": 0.6382957806958134,
+              "local_pred": 0.5241586207273307,
+              "test_index": 92,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 15.1,
+                "texture_mean": 16.39,
+                "perimeter_mean": 99.58,
+                "area_mean": 674.5,
+                "smoothness_mean": 0.115,
+                "compactness_mean": 0.1807,
+                "concavity_mean": 0.1138,
+                "concave_points_mean": 0.08534,
+                "symmetry_mean": 0.2001,
+                "fractal_dimension_mean": 0.06467,
+                "radius_se": 0.4309,
+                "texture_se": 1.068,
+                "perimeter_se": 2.796,
+                "area_se": 39.84,
+                "smoothness_se": 0.009006,
+                "compactness_se": 0.04185,
+                "concavity_se": 0.03204,
+                "concave_points_se": 0.02258,
+                "symmetry_se": 0.02353,
+                "fractal_dimension_se": 0.004984,
+                "radius_worst": 16.11,
+                "texture_worst": 18.33,
+                "perimeter_worst": 105.9,
+                "area_worst": 762.6,
+                "smoothness_worst": 0.1386,
+                "compactness_worst": 0.2883,
+                "concavity_worst": 0.196,
+                "concave_points_worst": 0.1423,
+                "symmetry_worst": 0.259,
+                "fractal_dimension_worst": 0.07779
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.4,
+                "malignant": 0.6
+              },
+              "contributions": [
+                {
+                  "feature": "compactness_worst > 0.52",
+                  "weight": 0.1825580780386558
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": 0.11486814809873996
+                },
+                {
+                  "feature": "fractal_dimension_se > 0.28",
+                  "weight": -0.041774567261893866
+                },
+                {
+                  "feature": "symmetry_se <= -0.65",
+                  "weight": 0.030596426901761724
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.023659067751366645
+                },
+                {
+                  "feature": "-0.31 < area_mean <= 0.38",
+                  "weight": -0.022357529888335222
+                },
+                {
+                  "feature": "-0.12 < concave_points_se <= 0.45",
+                  "weight": -0.022289593559055902
+                },
+                {
+                  "feature": "-0.12 < texture_mean <= 0.56",
+                  "weight": 0.021886923794752666
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.02080867477690355
+                },
+                {
+                  "feature": "fractal_dimension_mean > 0.52",
+                  "weight": -0.016655591279815717
+                }
+              ],
+              "intercept": 0.3422747661047714,
+              "local_pred": 0.5446393184213107,
+              "test_index": 45,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.71,
+                "texture_mean": 20.83,
+                "perimeter_mean": 90.2,
+                "area_mean": 577.9,
+                "smoothness_mean": 0.1189,
+                "compactness_mean": 0.1645,
+                "concavity_mean": 0.09366,
+                "concave_points_mean": 0.05985,
+                "symmetry_mean": 0.2196,
+                "fractal_dimension_mean": 0.07451,
+                "radius_se": 0.5835,
+                "texture_se": 1.377,
+                "perimeter_se": 3.856,
+                "area_se": 50.96,
+                "smoothness_se": 0.008805,
+                "compactness_se": 0.03029,
+                "concavity_se": 0.02488,
+                "concave_points_se": 0.01448,
+                "symmetry_se": 0.01486,
+                "fractal_dimension_se": 0.005412,
+                "radius_worst": 17.06,
+                "texture_worst": 28.14,
+                "perimeter_worst": 110.6,
+                "area_worst": 897.0,
+                "smoothness_worst": 0.1654,
+                "compactness_worst": 0.3682,
+                "concavity_worst": 0.2678,
+                "concave_points_worst": 0.1556,
+                "symmetry_worst": 0.3196,
+                "fractal_dimension_worst": 0.1151
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.4,
+                "malignant": 0.6
+              },
+              "contributions": [
+                {
+                  "feature": "concavity_mean > 0.53",
+                  "weight": 0.20666016980876045
+                },
+                {
+                  "feature": "texture_worst > 0.71",
+                  "weight": 0.1738667808132384
+                },
+                {
+                  "feature": "smoothness_mean > 0.62",
+                  "weight": 0.11511341629702042
+                },
+                {
+                  "feature": "texture_mean > 0.56",
+                  "weight": 0.08725709210269603
+                },
+                {
+                  "feature": "texture_se > 0.47",
+                  "weight": -0.06779595138925323
+                },
+                {
+                  "feature": "concave_points_se > 0.45",
+                  "weight": 0.046857767482268636
+                },
+                {
+                  "feature": "-0.25 < compactness_worst <= 0.52",
+                  "weight": -0.03602860200696192
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": -0.034607295624874454
+                },
+                {
+                  "feature": "-0.36 < area_worst <= 0.40",
+                  "weight": -0.03139754186316387
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.02415768963577226
+                }
+              ],
+              "intercept": 0.2921520567678442,
+              "local_pred": 0.7279202027518024,
+              "test_index": 47,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.77,
+                "texture_mean": 22.29,
+                "perimeter_mean": 90.63,
+                "area_mean": 588.9,
+                "smoothness_mean": 0.12,
+                "compactness_mean": 0.1267,
+                "concavity_mean": 0.1385,
+                "concave_points_mean": 0.06526,
+                "symmetry_mean": 0.1834,
+                "fractal_dimension_mean": 0.06877,
+                "radius_se": 0.6191,
+                "texture_se": 2.112,
+                "perimeter_se": 4.906,
+                "area_se": 49.7,
+                "smoothness_se": 0.0138,
+                "compactness_se": 0.03348,
+                "concavity_se": 0.04665,
+                "concave_points_se": 0.0206,
+                "symmetry_se": 0.02689,
+                "fractal_dimension_se": 0.004306,
+                "radius_worst": 16.39,
+                "texture_worst": 34.01,
+                "perimeter_worst": 111.6,
+                "area_worst": 806.9,
+                "smoothness_worst": 0.1737,
+                "compactness_worst": 0.3122,
+                "concavity_worst": 0.3809,
+                "concave_points_worst": 0.1673,
+                "symmetry_worst": 0.308,
+                "fractal_dimension_worst": 0.09333
+              }
+            }
+          ],
+          "wall_time_sec": 68.9
+        },
+        "Naive Bayes": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9384615384615385,
+            "cv_accuracy_std": 0.025630557779539785,
+            "test_accuracy": 0.9210526315789473,
+            "fidelity": 0.775
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9714285714285715,
+            "cv_accuracy_std": 0.014906219743132458,
+            "test_accuracy": 0.956140350877193,
+            "fidelity": 0.95,
+            "n_features_selected": 15,
+            "selected_features": [
+              "texture_mean",
+              "perimeter_mean",
+              "fractal_dimension_mean",
+              "texture_se",
+              "area_se",
+              "smoothness_se",
+              "concavity_se",
+              "symmetry_se",
+              "fractal_dimension_se",
+              "radius_worst",
+              "texture_worst",
+              "perimeter_worst",
+              "smoothness_worst",
+              "concave_points_worst",
+              "symmetry_worst"
+            ],
+            "ga_history_best": [
+              0.956043956043956,
+              0.9670329670329669,
+              0.9670329670329669,
+              0.9670329670329669,
+              0.9670329670329669,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715,
+              0.9714285714285715
+            ],
+            "ga_history_mean": [
+              0.936043956043956,
+              0.942197802197802,
+              0.9467582417582416,
+              0.9520329670329669,
+              0.955054945054945,
+              0.9575824175824177,
+              0.9595604395604396,
+              0.9614285714285715,
+              0.9597252747252748,
+              0.9600549450549452,
+              0.9612637362637363,
+              0.9624725274725275,
+              0.9621978021978024,
+              0.9619230769230771,
+              0.960879120879121,
+              0.9639560439560441
+            ],
+            "ga_generations": 15
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9999957435432443,
+                "malignant": 4.256456756019994e-06
+              },
+              "contributions": [
+                {
+                  "feature": "-0.48 < area_se <= -0.34",
+                  "weight": 0.1778886762110623
+                },
+                {
+                  "feature": "-0.69 < perimeter_worst <= -0.30",
+                  "weight": 0.1777500730616789
+                },
+                {
+                  "feature": "-0.68 < radius_worst <= -0.29",
+                  "weight": 0.13357822854136805
+                },
+                {
+                  "feature": "-0.77 < concave_points_worst <= -0.22",
+                  "weight": 0.10190088410537561
+                },
+                {
+                  "feature": "-0.69 < perimeter_mean <= -0.24",
+                  "weight": 0.07396887087339656
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": -0.06054638921957296
+                },
+                {
+                  "feature": "-0.59 < fractal_dimension_se <= -0.24",
+                  "weight": -0.05711109399959327
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.0546979741366494
+                },
+                {
+                  "feature": "texture_mean <= -0.72",
+                  "weight": 0.04926501868495559
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": -0.04498885512046511
+                }
+              ],
+              "intercept": 0.21010018375976947,
+              "local_pred": 0.8165035710346246,
+              "test_index": 9,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 12.54,
+                "texture_mean": 16.32,
+                "perimeter_mean": 81.25,
+                "area_mean": 476.3,
+                "smoothness_mean": 0.1158,
+                "compactness_mean": 0.1085,
+                "concavity_mean": 0.05928,
+                "concave_points_mean": 0.03279,
+                "symmetry_mean": 0.1943,
+                "fractal_dimension_mean": 0.06612,
+                "radius_se": 0.2577,
+                "texture_se": 1.095,
+                "perimeter_se": 1.566,
+                "area_se": 18.49,
+                "smoothness_se": 0.009702,
+                "compactness_se": 0.01567,
+                "concavity_se": 0.02575,
+                "concave_points_se": 0.01161,
+                "symmetry_se": 0.02801,
+                "fractal_dimension_se": 0.00248,
+                "radius_worst": 13.57,
+                "texture_worst": 21.4,
+                "perimeter_worst": 86.67,
+                "area_worst": 552.0,
+                "smoothness_worst": 0.158,
+                "compactness_worst": 0.1751,
+                "concavity_worst": 0.1889,
+                "concave_points_worst": 0.08411,
+                "symmetry_worst": 0.3155,
+                "fractal_dimension_worst": 0.07538
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9500910888289377,
+                "malignant": 0.049908911171063344
+              },
+              "contributions": [
+                {
+                  "feature": "-0.64 < symmetry_worst <= -0.14",
+                  "weight": 0.07212345414084446
+                },
+                {
+                  "feature": "-0.34 < area_se <= 0.09",
+                  "weight": 0.0713918248236465
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": 0.06802163570854636
+                },
+                {
+                  "feature": "fractal_dimension_se > 0.28",
+                  "weight": 0.06623332371726978
+                },
+                {
+                  "feature": "texture_worst <= -0.73",
+                  "weight": 0.04812621414076611
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": 0.04437394396511504
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": -0.04393022053532095
+                },
+                {
+                  "feature": "-0.30 < perimeter_worst <= 0.56",
+                  "weight": 0.02212102366283672
+                },
+                {
+                  "feature": "-0.20 < fractal_dimension_mean <= 0.52",
+                  "weight": 0.020438231162273165
+                },
+                {
+                  "feature": "-0.22 < concave_points_worst <= 0.70",
+                  "weight": -0.01369227365568198
+                }
+              ],
+              "intercept": 0.2766009614316926,
+              "local_pred": 0.6318081185619878,
+              "test_index": 92,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "radius_mean": 15.1,
+                "texture_mean": 16.39,
+                "perimeter_mean": 99.58,
+                "area_mean": 674.5,
+                "smoothness_mean": 0.115,
+                "compactness_mean": 0.1807,
+                "concavity_mean": 0.1138,
+                "concave_points_mean": 0.08534,
+                "symmetry_mean": 0.2001,
+                "fractal_dimension_mean": 0.06467,
+                "radius_se": 0.4309,
+                "texture_se": 1.068,
+                "perimeter_se": 2.796,
+                "area_se": 39.84,
+                "smoothness_se": 0.009006,
+                "compactness_se": 0.04185,
+                "concavity_se": 0.03204,
+                "concave_points_se": 0.02258,
+                "symmetry_se": 0.02353,
+                "fractal_dimension_se": 0.004984,
+                "radius_worst": 16.11,
+                "texture_worst": 18.33,
+                "perimeter_worst": 105.9,
+                "area_worst": 762.6,
+                "smoothness_worst": 0.1386,
+                "compactness_worst": 0.2883,
+                "concavity_worst": 0.196,
+                "concave_points_worst": 0.1423,
+                "symmetry_worst": 0.259,
+                "fractal_dimension_worst": 0.07779
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0007105924479020955,
+                "malignant": 0.9992894075520995
+              },
+              "contributions": [
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.4271108156891957
+                },
+                {
+                  "feature": "symmetry_worst > 0.43",
+                  "weight": 0.12221676668893632
+                },
+                {
+                  "feature": "fractal_dimension_se > 0.28",
+                  "weight": -0.06775458349324578
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.06270805299288469
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": -0.05464466605154966
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.052557265486107
+                },
+                {
+                  "feature": "-0.54 < concavity_se <= -0.19",
+                  "weight": -0.0210044994396985
+                },
+                {
+                  "feature": "-0.22 < concave_points_worst <= 0.70",
+                  "weight": 0.019688647602499755
+                },
+                {
+                  "feature": "-0.07 < texture_worst <= 0.71",
+                  "weight": 0.018995119512043194
+                },
+                {
+                  "feature": "-0.14 < texture_se <= 0.47",
+                  "weight": -0.012856463014409087
+                }
+              ],
+              "intercept": 0.5411336175347364,
+              "local_pred": 0.9627339675217306,
+              "test_index": 45,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.71,
+                "texture_mean": 20.83,
+                "perimeter_mean": 90.2,
+                "area_mean": 577.9,
+                "smoothness_mean": 0.1189,
+                "compactness_mean": 0.1645,
+                "concavity_mean": 0.09366,
+                "concave_points_mean": 0.05985,
+                "symmetry_mean": 0.2196,
+                "fractal_dimension_mean": 0.07451,
+                "radius_se": 0.5835,
+                "texture_se": 1.377,
+                "perimeter_se": 3.856,
+                "area_se": 50.96,
+                "smoothness_se": 0.008805,
+                "compactness_se": 0.03029,
+                "concavity_se": 0.02488,
+                "concave_points_se": 0.01448,
+                "symmetry_se": 0.01486,
+                "fractal_dimension_se": 0.005412,
+                "radius_worst": 17.06,
+                "texture_worst": 28.14,
+                "perimeter_worst": 110.6,
+                "area_worst": 897.0,
+                "smoothness_worst": 0.1654,
+                "compactness_worst": 0.3682,
+                "concavity_worst": 0.2678,
+                "concave_points_worst": 0.1556,
+                "symmetry_worst": 0.3196,
+                "fractal_dimension_worst": 0.1151
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0001401310866534675,
+                "malignant": 0.9998598689133475
+              },
+              "contributions": [
+                {
+                  "feature": "area_se > 0.09",
+                  "weight": 0.4265961126030245
+                },
+                {
+                  "feature": "concave_points_worst > 0.70",
+                  "weight": 0.20611317890798467
+                },
+                {
+                  "feature": "-0.29 < radius_worst <= 0.58",
+                  "weight": -0.06514730006681324
+                },
+                {
+                  "feature": "-0.24 < perimeter_mean <= 0.50",
+                  "weight": -0.05749941760031506
+                },
+                {
+                  "feature": "texture_mean > 0.56",
+                  "weight": 0.05168409235637252
+                },
+                {
+                  "feature": "smoothness_worst > 0.62",
+                  "weight": 0.05150320965307912
+                },
+                {
+                  "feature": "symmetry_se > 0.31",
+                  "weight": 0.040998014852530434
+                },
+                {
+                  "feature": "texture_se > 0.47",
+                  "weight": -0.026934862659614308
+                },
+                {
+                  "feature": "-0.14 < symmetry_worst <= 0.43",
+                  "weight": -0.023441645521146314
+                },
+                {
+                  "feature": "smoothness_se > 0.40",
+                  "weight": 0.015036552117653465
+                }
+              ],
+              "intercept": 0.49056737671622463,
+              "local_pred": 1.1094753113589804,
+              "test_index": 47,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "radius_mean": 13.77,
+                "texture_mean": 22.29,
+                "perimeter_mean": 90.63,
+                "area_mean": 588.9,
+                "smoothness_mean": 0.12,
+                "compactness_mean": 0.1267,
+                "concavity_mean": 0.1385,
+                "concave_points_mean": 0.06526,
+                "symmetry_mean": 0.1834,
+                "fractal_dimension_mean": 0.06877,
+                "radius_se": 0.6191,
+                "texture_se": 2.112,
+                "perimeter_se": 4.906,
+                "area_se": 49.7,
+                "smoothness_se": 0.0138,
+                "compactness_se": 0.03348,
+                "concavity_se": 0.04665,
+                "concave_points_se": 0.0206,
+                "symmetry_se": 0.02689,
+                "fractal_dimension_se": 0.004306,
+                "radius_worst": 16.39,
+                "texture_worst": 34.01,
+                "perimeter_worst": 111.6,
+                "area_worst": 806.9,
+                "smoothness_worst": 0.1737,
+                "compactness_worst": 0.3122,
+                "concavity_worst": 0.3809,
+                "concave_points_worst": 0.1673,
+                "symmetry_worst": 0.308,
+                "fractal_dimension_worst": 0.09333
+              }
+            }
+          ],
+          "wall_time_sec": 3.85
+        }
+      },
+      "feature_frequency": {
+        "radius_mean": 4,
+        "texture_mean": 4,
+        "perimeter_mean": 3,
+        "area_mean": 5,
+        "smoothness_mean": 3,
+        "compactness_mean": 1,
+        "concavity_mean": 4,
+        "concave_points_mean": 4,
+        "symmetry_mean": 2,
+        "fractal_dimension_mean": 4,
+        "radius_se": 1,
+        "texture_se": 2,
+        "perimeter_se": 1,
+        "area_se": 4,
+        "smoothness_se": 3,
+        "compactness_se": 3,
+        "concavity_se": 3,
+        "concave_points_se": 4,
+        "symmetry_se": 4,
+        "fractal_dimension_se": 3,
+        "radius_worst": 5,
+        "texture_worst": 6,
+        "perimeter_worst": 2,
+        "area_worst": 5,
+        "smoothness_worst": 5,
+        "compactness_worst": 1,
+        "concavity_worst": 2,
+        "concave_points_worst": 2,
+        "symmetry_worst": 3,
+        "fractal_dimension_worst": 1
+      },
+      "feature_frequency_pct": {
+        "radius_mean": 66.7,
+        "texture_mean": 66.7,
+        "perimeter_mean": 50.0,
+        "area_mean": 83.3,
+        "smoothness_mean": 50.0,
+        "compactness_mean": 16.7,
+        "concavity_mean": 66.7,
+        "concave_points_mean": 66.7,
+        "symmetry_mean": 33.3,
+        "fractal_dimension_mean": 66.7,
+        "radius_se": 16.7,
+        "texture_se": 33.3,
+        "perimeter_se": 16.7,
+        "area_se": 66.7,
+        "smoothness_se": 50.0,
+        "compactness_se": 50.0,
+        "concavity_se": 50.0,
+        "concave_points_se": 66.7,
+        "symmetry_se": 66.7,
+        "fractal_dimension_se": 50.0,
+        "radius_worst": 83.3,
+        "texture_worst": 100.0,
+        "perimeter_worst": 33.3,
+        "area_worst": 83.3,
+        "smoothness_worst": 83.3,
+        "compactness_worst": 16.7,
+        "concavity_worst": 33.3,
+        "concave_points_worst": 33.3,
+        "symmetry_worst": 50.0,
+        "fractal_dimension_worst": 16.7
+      }
+    },
+    "original": {
+      "dataset_name": "Wisconsin-Original",
+      "n_samples": 699,
+      "n_features": 9,
+      "class_balance": {
+        "benign": 458,
+        "malignant": 241
+      },
+      "feature_names": [
+        "clump_thickness",
+        "uniformity_cell_size",
+        "uniformity_cell_shape",
+        "marginal_adhesion",
+        "single_epithelial_cell_size",
+        "bare_nuclei",
+        "bland_chromatin",
+        "normal_nucleoli",
+        "mitoses"
+      ],
+      "scaler": {
+        "mean": [
+          4.459749552772808,
+          3.1556350626118066,
+          3.230769230769231,
+          2.8246869409660107,
+          3.216457960644007,
+          3.524150268336315,
+          3.452593917710197,
+          2.8747763864042932,
+          1.6529516994633273
+        ],
+        "scale": [
+          2.82553028725253,
+          3.0963824901228096,
+          2.9767226846615813,
+          2.9035846453772547,
+          2.2053799021917304,
+          3.6392375627653464,
+          2.4416238983220624,
+          3.062624345852325,
+          1.8146061286021424
+        ]
+      },
+      "feature_ranges": {
+        "min": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "median": [
+          4.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          1.0,
+          3.0,
+          1.0,
+          1.0
+        ]
+      },
+      "models": {
+        "Random Forest": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9642052767052768,
+            "cv_accuracy_std": 0.009855228637046697,
+            "test_accuracy": 0.95,
+            "fidelity": 0.45
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9767535392535394,
+            "cv_accuracy_std": 0.012097234473737358,
+            "test_accuracy": 0.95,
+            "fidelity": 0.95,
+            "n_features_selected": 8,
+            "selected_features": [
+              "clump_thickness",
+              "uniformity_cell_shape",
+              "marginal_adhesion",
+              "single_epithelial_cell_size",
+              "bare_nuclei",
+              "bland_chromatin",
+              "normal_nucleoli",
+              "mitoses"
+            ],
+            "ga_history_best": [
+              0.9731660231660232,
+              0.9731660231660232,
+              0.9731660231660232,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394,
+              0.9767535392535394
+            ],
+            "ga_history_mean": [
+              0.953838079150579,
+              0.9605123873873875,
+              0.9667294079794079,
+              0.9690069980694982,
+              0.9710243725868727,
+              0.9715637065637065,
+              0.9716537966537967,
+              0.9734435328185327,
+              0.9743351833976834,
+              0.9741566119691122,
+              0.9742471042471041,
+              0.9732179054054054,
+              0.9748274613899615,
+              0.9738895592020593
+            ],
+            "ga_generations": 13
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "bland_chromatin <= -0.59",
+                  "weight": 0.17258095167228288
+                },
+                {
+                  "feature": "single_epithelial_cell_size <= -0.55",
+                  "weight": 0.10678594127903153
+                },
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.08398671514440824
+                },
+                {
+                  "feature": "clump_thickness <= -0.87",
+                  "weight": 0.08125398239353468
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.0590976759751057
+                },
+                {
+                  "feature": "marginal_adhesion <= -0.63",
+                  "weight": 0.046690298239159905
+                },
+                {
+                  "feature": "mitoses <= -0.36",
+                  "weight": 0.03303715606510336
+                },
+                {
+                  "feature": "-0.61 < normal_nucleoli <= 0.37",
+                  "weight": 0.028857390083860818
+                }
+              ],
+              "intercept": 0.04209709137859119,
+              "local_pred": 0.6543872022310784,
+              "test_index": 18,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 1.0,
+                "uniformity_cell_size": 3.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 2.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "single_epithelial_cell_size <= -0.55",
+                  "weight": 0.11454561522675623
+                },
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.07813831067540074
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": 0.06452129580964353
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.062056204505780484
+                },
+                {
+                  "feature": "marginal_adhesion <= -0.63",
+                  "weight": 0.04057279046044598
+                },
+                {
+                  "feature": "mitoses <= -0.36",
+                  "weight": 0.02766217244766686
+                },
+                {
+                  "feature": "-0.61 < normal_nucleoli <= 0.37",
+                  "weight": 0.023863541705738435
+                },
+                {
+                  "feature": "-0.59 < bland_chromatin <= -0.19",
+                  "weight": -0.023616154434192
+                }
+              ],
+              "intercept": 0.137787205957002,
+              "local_pred": 0.5255309823542422,
+              "test_index": 112,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 3.0,
+                "uniformity_cell_size": 1.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 3.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.020384615384615383,
+                "malignant": 0.9796153846153846
+              },
+              "contributions": [
+                {
+                  "feature": "bland_chromatin > 0.63",
+                  "weight": 0.16192625939155897
+                },
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.15816027519027917
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.11692674556844147
+                },
+                {
+                  "feature": "-0.55 < single_epithelial_cell_size <= 0.36",
+                  "weight": 0.06424058759593525
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": -0.06385341791497681
+                },
+                {
+                  "feature": "normal_nucleoli <= -0.61",
+                  "weight": -0.030103803353656245
+                },
+                {
+                  "feature": "-0.63 < marginal_adhesion <= 0.40",
+                  "weight": -0.015439010719409466
+                },
+                {
+                  "feature": "mitoses <= -0.36",
+                  "weight": -0.014715409756591807
+                }
+              ],
+              "intercept": 0.5923144475273002,
+              "local_pred": 0.9694566735288808,
+              "test_index": 37,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 4.0,
+                "uniformity_cell_size": 8.0,
+                "uniformity_cell_shape": 6.0,
+                "marginal_adhesion": 3.0,
+                "single_epithelial_cell_size": 4.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 7.0,
+                "normal_nucleoli": 1.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.02,
+                "malignant": 0.98
+              },
+              "contributions": [
+                {
+                  "feature": "clump_thickness > 0.55",
+                  "weight": 0.16625007320838842
+                },
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.16168626268387076
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.11467782338047684
+                },
+                {
+                  "feature": "-0.19 < bland_chromatin <= 0.63",
+                  "weight": 0.09290460491541394
+                },
+                {
+                  "feature": "single_epithelial_cell_size > 0.36",
+                  "weight": 0.08566568556954528
+                },
+                {
+                  "feature": "marginal_adhesion > 0.40",
+                  "weight": 0.0796592044030683
+                },
+                {
+                  "feature": "normal_nucleoli > 0.37",
+                  "weight": 0.040389503311723994
+                },
+                {
+                  "feature": "mitoses > -0.36",
+                  "weight": 0.009960112555775369
+                }
+              ],
+              "intercept": 0.4949097003851631,
+              "local_pred": 1.2461029704134259,
+              "test_index": 135,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 7.0,
+                "uniformity_cell_size": 5.0,
+                "uniformity_cell_shape": 10.0,
+                "marginal_adhesion": 10.0,
+                "single_epithelial_cell_size": 10.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 4.0,
+                "normal_nucleoli": 10.0,
+                "mitoses": 3.0
+              }
+            }
+          ],
+          "wall_time_sec": 283.76
+        },
+        "XGBoost": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9588642213642213,
+            "cv_accuracy_std": 0.004296481328851851,
+            "test_accuracy": 0.95,
+            "fidelity": 0.925
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9731499356499356,
+            "cv_accuracy_std": 0.012672981003903403,
+            "test_accuracy": 0.9428571428571428,
+            "fidelity": 0.95,
+            "n_features_selected": 5,
+            "selected_features": [
+              "uniformity_cell_shape",
+              "bare_nuclei",
+              "bland_chromatin",
+              "normal_nucleoli",
+              "mitoses"
+            ],
+            "ga_history_best": [
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9695945945945945,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356,
+              0.9731499356499356
+            ],
+            "ga_history_mean": [
+              0.9518677606177606,
+              0.9563465250965251,
+              0.9613139478764481,
+              0.9626110038610038,
+              0.9648431467181467,
+              0.9652405083655082,
+              0.9646633687258687,
+              0.9660501126126126,
+              0.9673511904761906,
+              0.9670378861003861,
+              0.9671271718146718,
+              0.9672104247104247,
+              0.9684628378378377,
+              0.9684576093951094,
+              0.9685428732303732,
+              0.9686800193050192,
+              0.9685424710424708,
+              0.969034749034749,
+              0.965638272200772
+            ],
+            "ga_generations": 18
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9991404414176941,
+                "malignant": 0.0008595485705882311
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.32197181184318285
+                },
+                {
+                  "feature": "mitoses <= -0.36",
+                  "weight": 0.27158927294656776
+                },
+                {
+                  "feature": "bland_chromatin <= -0.59",
+                  "weight": 0.24026527137141665
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.09008616236959437
+                },
+                {
+                  "feature": "-0.61 < normal_nucleoli <= 0.37",
+                  "weight": -0.05864377368815022
+                }
+              ],
+              "intercept": -0.04679663216081398,
+              "local_pred": 0.8184721126817973,
+              "test_index": 18,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 1.0,
+                "uniformity_cell_size": 3.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 2.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9987629652023315,
+                "malignant": 0.0012370351469144225
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.32465210847045956
+                },
+                {
+                  "feature": "mitoses <= -0.36",
+                  "weight": 0.2784022528625667
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.09945562630754679
+                },
+                {
+                  "feature": "-0.61 < normal_nucleoli <= 0.37",
+                  "weight": -0.05360622859952709
+                },
+                {
+                  "feature": "-0.59 < bland_chromatin <= -0.19",
+                  "weight": 0.016627183310718312
+                }
+              ],
+              "intercept": 0.04870508580793831,
+              "local_pred": 0.7142360281597026,
+              "test_index": 112,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 3.0,
+                "uniformity_cell_size": 1.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 3.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0034775733947753906,
+                "malignant": 0.9965224266052246
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.47490492465013046
+                },
+                {
+                  "feature": "bland_chromatin > 0.63",
+                  "weight": 0.33090011749903936
+                },
+                {
+                  "feature": "mitoses <= -0.36",
+                  "weight": -0.2588199802041737
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.2122326002364805
+                },
+                {
+                  "feature": "normal_nucleoli <= -0.61",
+                  "weight": -0.18301392199582978
+                }
+              ],
+              "intercept": 0.5828867449266016,
+              "local_pred": 1.1590904851122485,
+              "test_index": 37,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 4.0,
+                "uniformity_cell_size": 8.0,
+                "uniformity_cell_shape": 6.0,
+                "marginal_adhesion": 3.0,
+                "single_epithelial_cell_size": 4.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 7.0,
+                "normal_nucleoli": 1.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.003960728645324707,
+                "malignant": 0.9960392713546753
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.4388564895158551
+                },
+                {
+                  "feature": "mitoses > -0.36",
+                  "weight": 0.26117013723492133
+                },
+                {
+                  "feature": "normal_nucleoli > 0.37",
+                  "weight": 0.21326067496784934
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.20393056515586108
+                },
+                {
+                  "feature": "-0.19 < bland_chromatin <= 0.63",
+                  "weight": 0.07031493078739778
+                }
+              ],
+              "intercept": 0.22756210156927076,
+              "local_pred": 1.4150948992311554,
+              "test_index": 135,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 7.0,
+                "uniformity_cell_size": 5.0,
+                "uniformity_cell_shape": 10.0,
+                "marginal_adhesion": 10.0,
+                "single_epithelial_cell_size": 10.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 4.0,
+                "normal_nucleoli": 10.0,
+                "mitoses": 3.0
+              }
+            }
+          ],
+          "wall_time_sec": 150.85
+        },
+        "Decision Tree": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9320141570141571,
+            "cv_accuracy_std": 0.02006916181139104,
+            "test_accuracy": 0.9214285714285714,
+            "fidelity": 0.35
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9641891891891892,
+            "cv_accuracy_std": 0.016080629156511865,
+            "test_accuracy": 0.9428571428571428,
+            "fidelity": 0.8,
+            "n_features_selected": 3,
+            "selected_features": [
+              "clump_thickness",
+              "uniformity_cell_shape",
+              "bare_nuclei"
+            ],
+            "ga_history_best": [
+              0.9516891891891891,
+              0.9516891891891891,
+              0.9606660231660232,
+              0.9606660231660232,
+              0.9606660231660232,
+              0.9606660231660232,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892,
+              0.9641891891891892
+            ],
+            "ga_history_mean": [
+              0.9340279118404119,
+              0.9395286357786358,
+              0.9455622586872586,
+              0.9491799388674389,
+              0.9519518178893179,
+              0.9517748552123552,
+              0.9526701254826255,
+              0.9571947393822395,
+              0.9537544240669241,
+              0.9543351833976834,
+              0.9545041023166023,
+              0.953116554054054,
+              0.9555678893178893,
+              0.9594071750321749,
+              0.957444095881596,
+              0.9571307915057915,
+              0.958114543114543
+            ],
+            "ga_generations": 16
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "clump_thickness <= -0.87",
+                  "weight": 0.2886683721851951
+                },
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.2748920503180198
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.0015191142987155731
+                }
+              ],
+              "intercept": 0.11227724521867544,
+              "local_pred": 0.6773567820206059,
+              "test_index": 18,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 1.0,
+                "uniformity_cell_size": 3.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 2.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": 0.2801759645141896
+                },
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.2788578335296241
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.0036581754332613197
+                }
+              ],
+              "intercept": 0.11647821229316319,
+              "local_pred": 0.6791701857702381,
+              "test_index": 112,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 3.0,
+                "uniformity_cell_size": 1.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 3.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.4015762244971385
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": -0.23281399752226384
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.12042154356604748
+                }
+              ],
+              "intercept": 0.5753058596505819,
+              "local_pred": 0.864489630191504,
+              "test_index": 37,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 4.0,
+                "uniformity_cell_size": 8.0,
+                "uniformity_cell_shape": 6.0,
+                "marginal_adhesion": 3.0,
+                "single_epithelial_cell_size": 4.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 7.0,
+                "normal_nucleoli": 1.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "clump_thickness > 0.55",
+                  "weight": 0.3879594676381519
+                },
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.33612810493961676
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.11458889459120625
+                }
+              ],
+              "intercept": 0.4494272580406614,
+              "local_pred": 1.2881037252096363,
+              "test_index": 135,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 7.0,
+                "uniformity_cell_size": 5.0,
+                "uniformity_cell_shape": 10.0,
+                "marginal_adhesion": 10.0,
+                "single_epithelial_cell_size": 10.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 4.0,
+                "normal_nucleoli": 10.0,
+                "mitoses": 3.0
+              }
+            }
+          ],
+          "wall_time_sec": 3.62
+        },
+        "SVM": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9678088803088803,
+            "cv_accuracy_std": 0.010690562975363879,
+            "test_accuracy": 0.9571428571428572,
+            "fidelity": 0.925
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9749839124839126,
+            "cv_accuracy_std": 0.010387603373649258,
+            "test_accuracy": 0.9571428571428572,
+            "fidelity": 0.95,
+            "n_features_selected": 5,
+            "selected_features": [
+              "clump_thickness",
+              "uniformity_cell_shape",
+              "marginal_adhesion",
+              "bare_nuclei",
+              "bland_chromatin"
+            ],
+            "ga_history_best": [
+              0.9713803088803088,
+              0.9713963963963964,
+              0.9714124839124839,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126,
+              0.9749839124839126
+            ],
+            "ga_history_mean": [
+              0.9558638996138995,
+              0.9624959781209782,
+              0.966476833976834,
+              0.9681792953667954,
+              0.9705518018018019,
+              0.9704609073359073,
+              0.9708655083655083,
+              0.9714040379665381,
+              0.973106097168597,
+              0.9729717664092664,
+              0.9713606016731017,
+              0.9712725225225224,
+              0.972972972972973,
+              0.9720322554697555
+            ],
+            "ga_generations": 13
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9959801120064892,
+                "malignant": 0.004019887993510825
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.27110716802214474
+                },
+                {
+                  "feature": "clump_thickness <= -0.87",
+                  "weight": 0.2606442296675825
+                },
+                {
+                  "feature": "bland_chromatin <= -0.59",
+                  "weight": 0.2157520636078194
+                },
+                {
+                  "feature": "marginal_adhesion <= -0.63",
+                  "weight": 0.156686102631881
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.12326853058646164
+                }
+              ],
+              "intercept": -0.063297847734265,
+              "local_pred": 0.9641602467816244,
+              "test_index": 18,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 1.0,
+                "uniformity_cell_size": 3.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 2.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9974378681663295,
+                "malignant": 0.0025621318336704734
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.2576768470379964
+                },
+                {
+                  "feature": "marginal_adhesion <= -0.63",
+                  "weight": 0.15335911362367705
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": 0.1461215790593705
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.128903278547898
+                },
+                {
+                  "feature": "-0.59 < bland_chromatin <= -0.19",
+                  "weight": -0.01245892476999711
+                }
+              ],
+              "intercept": 0.08351233273208108,
+              "local_pred": 0.757114226231026,
+              "test_index": 112,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 3.0,
+                "uniformity_cell_size": 1.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 3.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.026515480603005483,
+                "malignant": 0.9734845193969944
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.3474931601467835
+                },
+                {
+                  "feature": "bland_chromatin > 0.63",
+                  "weight": 0.2569987992476755
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.22708299120886258
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": -0.13561134540664987
+                },
+                {
+                  "feature": "-0.63 < marginal_adhesion <= 0.40",
+                  "weight": -0.07941590574597032
+                }
+              ],
+              "intercept": 0.4343363922536066,
+              "local_pred": 1.0508840917043079,
+              "test_index": 37,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 4.0,
+                "uniformity_cell_size": 8.0,
+                "uniformity_cell_shape": 6.0,
+                "marginal_adhesion": 3.0,
+                "single_epithelial_cell_size": 4.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 7.0,
+                "normal_nucleoli": 1.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0573965764709542,
+                "malignant": 0.9426034235290459
+              },
+              "contributions": [
+                {
+                  "feature": "clump_thickness > 0.55",
+                  "weight": 0.35501860192284324
+                },
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.31850351279613814
+                },
+                {
+                  "feature": "marginal_adhesion > 0.40",
+                  "weight": 0.2797459078198413
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.22817315506123587
+                },
+                {
+                  "feature": "-0.19 < bland_chromatin <= 0.63",
+                  "weight": 0.09950002117998422
+                }
+              ],
+              "intercept": 0.29423215354574495,
+              "local_pred": 1.5751733523257876,
+              "test_index": 135,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 7.0,
+                "uniformity_cell_size": 5.0,
+                "uniformity_cell_shape": 10.0,
+                "marginal_adhesion": 10.0,
+                "single_epithelial_cell_size": 10.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 4.0,
+                "normal_nucleoli": 10.0,
+                "mitoses": 3.0
+              }
+            }
+          ],
+          "wall_time_sec": 16.9
+        },
+        "KNN": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9678088803088803,
+            "cv_accuracy_std": 0.012090322238561822,
+            "test_accuracy": 0.9428571428571428,
+            "fidelity": 0.925
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9803410553410552,
+            "cv_accuracy_std": 0.01310916398158655,
+            "test_accuracy": 0.9428571428571428,
+            "fidelity": 0.975,
+            "n_features_selected": 6,
+            "selected_features": [
+              "clump_thickness",
+              "uniformity_cell_shape",
+              "single_epithelial_cell_size",
+              "bare_nuclei",
+              "bland_chromatin",
+              "normal_nucleoli"
+            ],
+            "ga_history_best": [
+              0.978555341055341,
+              0.978555341055341,
+              0.978555341055341,
+              0.978555341055341,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552,
+              0.9803410553410552
+            ],
+            "ga_history_mean": [
+              0.9548749195624197,
+              0.963698922136422,
+              0.96871138996139,
+              0.9712616634491635,
+              0.973589527027027,
+              0.9734986325611326,
+              0.9733188545688545,
+              0.9760472972972973,
+              0.9767201576576576,
+              0.9772112290862289,
+              0.9765383687258685,
+              0.9763167631917632,
+              0.9779267213642214,
+              0.9764072554697554,
+              0.9762729247104247
+            ],
+            "ga_generations": 14
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.21682205730704676
+                },
+                {
+                  "feature": "clump_thickness <= -0.87",
+                  "weight": 0.17809255971967822
+                },
+                {
+                  "feature": "single_epithelial_cell_size <= -0.55",
+                  "weight": 0.09770898227471973
+                },
+                {
+                  "feature": "bland_chromatin <= -0.59",
+                  "weight": 0.08238297600979226
+                },
+                {
+                  "feature": "-0.61 < normal_nucleoli <= 0.37",
+                  "weight": 0.06204352944842153
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.059470682036878636
+                }
+              ],
+              "intercept": 0.10749557732685189,
+              "local_pred": 0.8040163641233891,
+              "test_index": 18,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 1.0,
+                "uniformity_cell_size": 3.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 2.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 1.0,
+                "malignant": 0.0
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.21161037188844603
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": 0.11148124882784524
+                },
+                {
+                  "feature": "single_epithelial_cell_size <= -0.55",
+                  "weight": 0.09844788179041176
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.0585278000266671
+                },
+                {
+                  "feature": "-0.61 < normal_nucleoli <= 0.37",
+                  "weight": 0.05712528642300075
+                },
+                {
+                  "feature": "-0.59 < bland_chromatin <= -0.19",
+                  "weight": -0.021586245810421456
+                }
+              ],
+              "intercept": 0.1762714688599919,
+              "local_pred": 0.6918778120059413,
+              "test_index": 112,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 3.0,
+                "uniformity_cell_size": 1.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 3.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.30372094406343114
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.16323463428149124
+                },
+                {
+                  "feature": "normal_nucleoli <= -0.61",
+                  "weight": -0.15449586356179512
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": -0.10865804177373609
+                },
+                {
+                  "feature": "bland_chromatin > 0.63",
+                  "weight": 0.09618077025961926
+                },
+                {
+                  "feature": "-0.55 < single_epithelial_cell_size <= 0.36",
+                  "weight": 0.044055911374874
+                }
+              ],
+              "intercept": 0.5623963404032402,
+              "local_pred": 0.9064346950471246,
+              "test_index": 37,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 4.0,
+                "uniformity_cell_size": 8.0,
+                "uniformity_cell_shape": 6.0,
+                "marginal_adhesion": 3.0,
+                "single_epithelial_cell_size": 4.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 7.0,
+                "normal_nucleoli": 1.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 0.0,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "clump_thickness > 0.55",
+                  "weight": 0.29639070943855933
+                },
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.2849751253258165
+                },
+                {
+                  "feature": "normal_nucleoli > 0.37",
+                  "weight": 0.22016964370350436
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.1527434506794327
+                },
+                {
+                  "feature": "single_epithelial_cell_size > 0.36",
+                  "weight": 0.09337599429237367
+                },
+                {
+                  "feature": "-0.19 < bland_chromatin <= 0.63",
+                  "weight": 0.0555395726525493
+                }
+              ],
+              "intercept": 0.3251432654813814,
+              "local_pred": 1.4283377615736175,
+              "test_index": 135,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 7.0,
+                "uniformity_cell_size": 5.0,
+                "uniformity_cell_shape": 10.0,
+                "marginal_adhesion": 10.0,
+                "single_epithelial_cell_size": 10.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 4.0,
+                "normal_nucleoli": 10.0,
+                "mitoses": 3.0
+              }
+            }
+          ],
+          "wall_time_sec": 77.24
+        },
+        "Naive Bayes": {
+          "no_ga": {
+            "cv_accuracy_mean": 0.9642213642213642,
+            "cv_accuracy_std": 0.005648390817318506,
+            "test_accuracy": 0.9571428571428572,
+            "fidelity": 0.85
+          },
+          "with_ga": {
+            "cv_accuracy_mean": 0.9713963963963964,
+            "cv_accuracy_std": 0.006630047744809947,
+            "test_accuracy": 0.95,
+            "fidelity": 1.0,
+            "n_features_selected": 5,
+            "selected_features": [
+              "clump_thickness",
+              "uniformity_cell_shape",
+              "marginal_adhesion",
+              "bare_nuclei",
+              "bland_chromatin"
+            ],
+            "ga_history_best": [
+              0.9642213642213642,
+              0.9678088803088803,
+              0.9695945945945945,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964,
+              0.9713963963963964
+            ],
+            "ga_history_mean": [
+              0.9490142374517376,
+              0.9518404118404119,
+              0.9614201254826256,
+              0.9640572715572716,
+              0.966515444015444,
+              0.9668311615186616,
+              0.965220801158301,
+              0.9660734395109396,
+              0.9677288449163448,
+              0.9663879504504506,
+              0.9658055823680826,
+              0.9658063867438867,
+              0.9678197393822394,
+              0.9669707207207207
+            ],
+            "ga_generations": 13
+          },
+          "explanations": [
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9999995142517889,
+                "malignant": 4.857482112442002e-07
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.32305361541958577
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.22096907125688742
+                },
+                {
+                  "feature": "bland_chromatin <= -0.59",
+                  "weight": 0.20087980118880927
+                },
+                {
+                  "feature": "marginal_adhesion <= -0.63",
+                  "weight": 0.19608326839796178
+                },
+                {
+                  "feature": "clump_thickness <= -0.87",
+                  "weight": 0.13979845502407415
+                }
+              ],
+              "intercept": -0.2586927098434711,
+              "local_pred": 0.8220915014438472,
+              "test_index": 18,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 1.0,
+                "uniformity_cell_size": 3.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 2.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 0,
+              "predicted_class": "benign",
+              "probabilities": {
+                "benign": 0.9999960653877229,
+                "malignant": 3.934612277053189e-06
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei <= -0.69",
+                  "weight": 0.30667020132929185
+                },
+                {
+                  "feature": "uniformity_cell_shape <= -0.75",
+                  "weight": 0.22491001109034026
+                },
+                {
+                  "feature": "marginal_adhesion <= -0.63",
+                  "weight": 0.1943082617408273
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": 0.09221997131584686
+                },
+                {
+                  "feature": "-0.59 < bland_chromatin <= -0.19",
+                  "weight": 0.0653180601944901
+                }
+              ],
+              "intercept": -0.15578339302977406,
+              "local_pred": 0.7276431126410223,
+              "test_index": 112,
+              "true_label": 0,
+              "true_class": "benign",
+              "raw_values": {
+                "clump_thickness": 3.0,
+                "uniformity_cell_size": 1.0,
+                "uniformity_cell_shape": 1.0,
+                "marginal_adhesion": 1.0,
+                "single_epithelial_cell_size": 2.0,
+                "bare_nuclei": 1.0,
+                "bland_chromatin": 3.0,
+                "normal_nucleoli": 2.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 8.770355259162705e-20,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.36865005180153587
+                },
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.35114084679189767
+                },
+                {
+                  "feature": "bland_chromatin > 0.63",
+                  "weight": 0.3289691563013576
+                },
+                {
+                  "feature": "-0.63 < marginal_adhesion <= 0.40",
+                  "weight": -0.0809773281165023
+                },
+                {
+                  "feature": "-0.87 < clump_thickness <= -0.16",
+                  "weight": -0.07822799197288312
+                }
+              ],
+              "intercept": 0.5046278447064558,
+              "local_pred": 1.3941825795118616,
+              "test_index": 37,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 4.0,
+                "uniformity_cell_size": 8.0,
+                "uniformity_cell_shape": 6.0,
+                "marginal_adhesion": 3.0,
+                "single_epithelial_cell_size": 4.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 7.0,
+                "normal_nucleoli": 1.0,
+                "mitoses": 1.0
+              }
+            },
+            {
+              "predicted_label": 1,
+              "predicted_class": "malignant",
+              "probabilities": {
+                "benign": 4.022473843363897e-43,
+                "malignant": 1.0
+              },
+              "contributions": [
+                {
+                  "feature": "uniformity_cell_shape > 0.59",
+                  "weight": 0.3482713815189017
+                },
+                {
+                  "feature": "bare_nuclei > 0.82",
+                  "weight": 0.3450255047514633
+                },
+                {
+                  "feature": "marginal_adhesion > 0.40",
+                  "weight": 0.33089352222703505
+                },
+                {
+                  "feature": "clump_thickness > 0.55",
+                  "weight": 0.22277966019815099
+                },
+                {
+                  "feature": "-0.19 < bland_chromatin <= 0.63",
+                  "weight": 0.0295527626874706
+                }
+              ],
+              "intercept": 0.4182330856455341,
+              "local_pred": 1.6947559170285558,
+              "test_index": 135,
+              "true_label": 1,
+              "true_class": "malignant",
+              "raw_values": {
+                "clump_thickness": 7.0,
+                "uniformity_cell_size": 5.0,
+                "uniformity_cell_shape": 10.0,
+                "marginal_adhesion": 10.0,
+                "single_epithelial_cell_size": 10.0,
+                "bare_nuclei": 10.0,
+                "bland_chromatin": 4.0,
+                "normal_nucleoli": 10.0,
+                "mitoses": 3.0
+              }
+            }
+          ],
+          "wall_time_sec": 3.06
+        }
+      },
+      "feature_frequency": {
+        "clump_thickness": 5,
+        "uniformity_cell_size": 0,
+        "uniformity_cell_shape": 6,
+        "marginal_adhesion": 3,
+        "single_epithelial_cell_size": 2,
+        "bare_nuclei": 6,
+        "bland_chromatin": 5,
+        "normal_nucleoli": 3,
+        "mitoses": 2
+      },
+      "feature_frequency_pct": {
+        "clump_thickness": 83.3,
+        "uniformity_cell_size": 0.0,
+        "uniformity_cell_shape": 100.0,
+        "marginal_adhesion": 50.0,
+        "single_epithelial_cell_size": 33.3,
+        "bare_nuclei": 100.0,
+        "bland_chromatin": 83.3,
+        "normal_nucleoli": 50.0,
+        "mitoses": 33.3
+      }
+    }
+  },
+  "config": {
+    "population_size": 40,
+    "n_generations": 50,
+    "crossover_prob": 0.85,
+    "mutation_prob": 0.05,
+    "early_stopping_patience": 10,
+    "cv_folds": 5,
+    "seed": 42
+  },
+  "device": "cuda",
+  "xgb_device": "cuda",
+  "wall_time_sec": 1381.9
+}

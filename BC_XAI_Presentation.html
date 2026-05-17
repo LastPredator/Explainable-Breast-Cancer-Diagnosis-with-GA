@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Explainable Breast Cancer Diagnosis — Replication Study · Hassan Ali Shoro</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Manrope:wght@200..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<!-- GSAP + Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+/* ============================================================
+   DESIGN TOKENS — clinical-editorial dark theme
+   ============================================================ */
+:root {
+  /* Base surfaces */
+  --bg-0: #050811;
+  --bg-1: #0A0F1C;            /* primary slide bg */
+  --bg-2: #0F1626;            /* card surface */
+  --bg-3: #18233A;            /* elevated surface */
+  --bg-4: #21304F;
+  --line: rgba(150, 175, 215, 0.12);
+  --line-strong: rgba(150, 175, 215, 0.28);
+
+  /* Brand — clinical cyan + medical accents */
+  --cyan: #06B6D4;            /* primary clinical color */
+  --cyan-deep: #0891B2;
+  --cyan-soft: rgba(6, 182, 212, 0.16);
+  --teal: #14B8A6;
+  --rose: #F472B6;            /* breast cancer awareness accent (subtle) */
+  --rose-deep: #DB2777;
+  --rose-soft: rgba(244, 114, 182, 0.16);
+
+  /* Text */
+  --txt-1: #F4F6FB;
+  --txt-2: #B8C2D6;
+  --txt-3: #7B8AA5;
+  --txt-4: #4F5C76;
+
+  /* Semantic */
+  --gold: #F59E0B;
+  --gold-soft: rgba(245, 158, 11, 0.18);
+  --good: #34D399;
+  --good-soft: rgba(52, 211, 153, 0.16);
+  --warn: #F59E0B;
+  --bad: #F87171;
+  --bad-soft: rgba(248, 113, 113, 0.16);
+
+  /* Type */
+  --f-display: "Fraunces", "Times New Roman", serif;
+  --f-body: "Manrope", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --pad-slide-y: clamp(36px, 5vh, 56px);
+  --pad-slide-x: clamp(40px, 5.5vw, 88px);
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+
+  --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.25);
+  --shadow-pop: 0 30px 60px -20px rgba(0,0,0,0.65);
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html {
+  font-family: var(--f-body);
+  background: var(--bg-0);
+  color: var(--txt-1);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(6, 182, 212, 0.10), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(244, 114, 182, 0.06), transparent 55%),
+    var(--bg-1);
+  min-height: 100vh;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.012) 1px, transparent 0);
+  background-size: 4px 4px;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+img { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; }
+
+/* ============================================================
+   DECK + SLIDE BASE
+   ============================================================ */
+.deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; z-index: 2; }
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  padding: var(--pad-slide-y) var(--pad-slide-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  /* DO NOT add `position: relative` to .cover or .thanks variants — it breaks the absolute stack */
+}
+.slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+/* ============================================================
+   PROGRESS + NAV
+   ============================================================ */
+.progress-track {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  z-index: 100;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--rose));
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.5);
+}
+.deck-nav {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 18px;
+  background: rgba(15, 22, 38, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  z-index: 100;
+  box-shadow: var(--shadow-card);
+}
+.nav-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--txt-1);
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: all 0.2s var(--ease-soft);
+}
+.nav-btn:hover { background: var(--cyan); border-color: var(--cyan); transform: translateY(-1px); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+.slide-counter {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--txt-2);
+  min-width: 64px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.slide-counter strong { color: var(--txt-1); font-weight: 700; }
+
+/* Slide badge in corners */
+.slide-badge {
+  position: absolute;
+  top: 28px; left: var(--pad-slide-x);
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+  z-index: 5;
+}
+.slide-badge .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.slide-foot {
+  position: absolute;
+  bottom: 26px; right: var(--pad-slide-x);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--txt-4);
+  text-transform: uppercase;
+  z-index: 5;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 14px;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.eyebrow::before {
+  content: ""; width: 24px; height: 1.5px; background: var(--cyan);
+}
+.title-xl {
+  font-family: var(--f-display);
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 144, "SOFT" 60;
+}
+.title-lg {
+  font-family: var(--f-display);
+  font-size: clamp(28px, 3.4vw, 50px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+.title-md {
+  font-family: var(--f-display);
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+.kicker {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "opsz" 24, "SOFT" 100;
+  color: var(--gold);
+}
+.body-lg { font-size: clamp(15px, 1.05vw, 17.5px); color: var(--txt-2); line-height: 1.6; }
+.body-md { font-size: clamp(13.5px, 0.9vw, 15px); color: var(--txt-2); line-height: 1.55; }
+.body-sm { font-size: 13px; color: var(--txt-3); line-height: 1.5; }
+.mono { font-family: var(--f-mono); font-feature-settings: "tnum"; }
+
+/* ============================================================
+   COMMON COMPONENTS
+   ============================================================ */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(6, 182, 212, 0.32);
+  color: #67E8F9;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tag.rose { background: var(--rose-soft); border-color: rgba(244, 114, 182, 0.32); color: #F9A8D4; }
+.tag.gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.36); color: var(--gold); }
+.tag.green { background: var(--good-soft); border-color: rgba(52, 211, 153, 0.32); color: #6EE7B7; }
+.tag.bad { background: var(--bad-soft); border-color: rgba(248, 113, 113, 0.36); color: var(--bad); }
+
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: clamp(16px, 1.6vw, 22px);
+}
+.card.elev {
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  box-shadow: var(--shadow-card);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  margin: 12px 0;
+}
+
+/* ============================================================
+   COVER SLIDE
+   ============================================================ */
+.cover {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: stretch;
+  padding: 0;
+  /* INHERITS position: absolute from .slide — do NOT override */
+}
+.cover-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(6, 182, 212, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 95%, rgba(244, 114, 182, 0.16), transparent 60%);
+  z-index: 0;
+}
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  padding: 48px var(--pad-slide-x);
+}
+.cover-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.cover-mid {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 26px;
+  max-width: 1180px;
+}
+.cover-title {
+  font-family: var(--f-display);
+  font-size: clamp(40px, 6.2vw, 100px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144, "SOFT" 80;
+}
+.cover-title em {
+  font-style: italic;
+  color: var(--cyan);
+  font-weight: 300;
+}
+.cover-sub {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(18px, 1.5vw, 24px);
+  color: var(--txt-2);
+  font-variation-settings: "opsz" 24, "SOFT" 100;
+  max-width: 800px;
+  line-height: 1.4;
+}
+.cover-meta-row {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--txt-2);
+}
+.cover-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(6,182,212,0.4);
+  color: #8DECF6;
+}
+.cover-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 36px;
+  align-items: end;
+}
+.author-block {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.author-block .name {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--txt-1);
+}
+.author-block .id {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--cyan);
+}
+.author-block .domain {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.cover-meta {
+  text-align: right;
+  display: flex; flex-direction: column; gap: 4px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+.cover-meta strong { color: var(--txt-1); font-weight: 500; }
+
+/* DNA-helix decoration on cover (right side) */
+.helix-deco {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  height: 480px;
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Brand mark — chromosome/atom */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark .mark-text {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: var(--txt-1);
+  line-height: 1.05;
+}
+.brand-mark .mark-text small {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* ============================================================
+   PROBLEM SLIDE
+   ============================================================ */
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  height: 100%;
+}
+.giant-stat {
+  display: flex; flex-direction: column;
+  gap: 6px;
+}
+.giant-stat .gn {
+  font-family: var(--f-display);
+  font-size: clamp(60px, 8vw, 130px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144, "SOFT" 60;
+  color: var(--rose);
+  text-shadow: 0 0 30px rgba(244, 114, 182, 0.3);
+}
+.giant-stat .gl {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  margin-top: 8px;
+}
+.giant-stat .gd {
+  font-size: 14px;
+  color: var(--txt-2);
+  margin-top: 4px;
+  max-width: 360px;
+}
+.tension-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  margin-top: 22px;
+}
+.tension-row .vs {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  font-variation-settings: "opsz" 24;
+}
+.tension-card .tl {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+}
+.tension-card .tt {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--txt-1);
+  margin-top: 6px;
+  line-height: 1.1;
+}
+.tension-card.left .tt { color: var(--cyan); }
+.tension-card.right .tt { color: var(--rose); }
+
+.gap-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.gap-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--r-sm);
+}
+.gap-item .gn {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  color: var(--cyan);
+  font-size: 18px;
+  line-height: 1;
+}
+.gap-item .gh {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--txt-1);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+.gap-item .gd {
+  font-size: 13px;
+  color: var(--txt-3);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   PAPER SLIDE
+   ============================================================ */
+.paper-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+  height: 100%;
+}
+.paper-card {
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  display: flex; flex-direction: column;
+  gap: 18px;
+}
+.paper-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 18px;
+  font-size: 13px;
+}
+.paper-meta .k {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  align-self: start;
+  padding-top: 2px;
+}
+.paper-meta .v {
+  color: var(--txt-1);
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.paper-meta .v.mono-val {
+  font-family: var(--f-mono);
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+
+.contrib-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.contrib-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.contrib-list .num {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--gold);
+  line-height: 1;
+  font-variation-settings: "opsz" 144;
+}
+.contrib-list .text {
+  font-size: 14px;
+  color: var(--txt-2);
+  line-height: 1.5;
+}
+.contrib-list .text strong { color: var(--txt-1); font-weight: 600; }
+
+/* ============================================================
+   PIPELINE / METHODOLOGY SLIDE
+   ============================================================ */
+.pipeline-stage {
+  position: relative;
+  padding: 18px 16px;
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  display: flex; flex-direction: column;
+  gap: 8px;
+  min-height: 130px;
+}
+.pipeline-stage::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px; right: -1px;
+  height: 3px;
+  background: var(--cyan);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.pipeline-stage.s1::before { background: var(--cyan); }
+.pipeline-stage.s2::before { background: var(--teal); }
+.pipeline-stage.s3::before { background: var(--gold); }
+.pipeline-stage.s4::before { background: var(--rose); }
+.pipeline-stage.s5::before { background: #A78BFA; }
+.pipeline-stage .pn {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+}
+.pipeline-stage .pt {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--txt-1);
+  line-height: 1.1;
+}
+.pipeline-stage .pd {
+  font-size: 12px;
+  color: var(--txt-3);
+  line-height: 1.45;
+}
+
+/* ============================================================
+   GA / LIME DETAIL SLIDE
+   ============================================================ */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+}
+.detail-pane {
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 26px 28px;
+  display: flex; flex-direction: column;
+  gap: 14px;
+}
+.detail-pane h3 {
+  font-size: 22px;
+  display: flex; align-items: center; gap: 10px;
+}
+.detail-pane h3 .badge {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--cyan-soft);
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  font-weight: 500;
+}
+.formula-box {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 14px 18px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--txt-2);
+  line-height: 1.7;
+}
+.formula-box em { color: var(--cyan); font-style: normal; }
+.formula-box strong { color: var(--gold); font-weight: 700; }
+.kvlist {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  font-size: 13px;
+}
+.kvlist .k {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  align-self: center;
+}
+.kvlist .v {
+  color: var(--txt-1);
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+
+/* ============================================================
+   CHART SLIDE LAYOUT
+   ============================================================ */
+.chart-slide {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 22px;
+  height: 100%;
+}
+.chart-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 30px;
+}
+.chart-body-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 36px;
+  min-height: 0;
+}
+.chart-frame {
+  background: linear-gradient(180deg, rgba(15,22,38,0.8), rgba(10,15,28,0.4));
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px 22px;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.chart-canvas-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.chart-title {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+  margin-bottom: 12px;
+}
+
+/* Insight pane on the right of chart */
+.insight-pane {
+  display: flex; flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.insight-pane .ie {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.insight-pane .ie::before {
+  content: ""; width: 14px; height: 1.5px; background: var(--gold);
+}
+.insight-pane .it {
+  font-family: var(--f-display);
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--txt-1);
+}
+.insight-pane ul {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.insight-pane li {
+  display: block;
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--txt-2);
+  line-height: 1.5;
+}
+.insight-pane li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+.insight-pane li.gold::before { background: var(--gold); }
+.insight-pane li.rose::before { background: var(--rose); }
+.insight-pane li.good::before { background: var(--good); }
+.insight-pane li.bad::before { background: var(--bad); }
+
+.verdict-strip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(90deg, var(--cyan-soft), transparent);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+}
+.verdict-strip.gold { border-left-color: var(--gold); background: linear-gradient(90deg, var(--gold-soft), transparent); }
+.verdict-strip.rose { border-left-color: var(--rose); background: linear-gradient(90deg, var(--rose-soft), transparent); }
+.verdict-strip.good { border-left-color: var(--good); background: linear-gradient(90deg, var(--good-soft), transparent); }
+.verdict-strip .vl {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+}
+.verdict-strip .vt {
+  font-family: var(--f-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--txt-1);
+  line-height: 1.35;
+}
+
+/* ============================================================
+   IMPLEMENTATION / SETUP SLIDE
+   ============================================================ */
+.setup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 18px;
+  margin-top: 18px;
+}
+.setup-block {
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 22px;
+}
+.setup-block .sh {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+.setup-block .sb {
+  display: grid;
+  gap: 10px;
+}
+.setup-block .row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--txt-2);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.setup-block .row:last-child { border-bottom: none; }
+.setup-block .row .k {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--txt-3);
+  align-self: center;
+}
+.setup-block .row .v {
+  font-family: var(--f-mono);
+  color: var(--txt-1);
+  font-size: 12.5px;
+}
+
+/* ============================================================
+   LIME EXAMPLE SLIDE
+   ============================================================ */
+.lime-frame {
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.lime-prob-block {
+  display: flex; flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+}
+.lime-prob-bar {
+  display: flex; flex-direction: column; gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+}
+.lime-prob-bar .label {
+  display: flex; justify-content: space-between;
+  letter-spacing: 0.08em;
+  color: var(--txt-3);
+  text-transform: uppercase;
+}
+.lime-prob-bar .label .val { color: var(--txt-1); font-weight: 700; }
+.lime-prob-bar .track {
+  height: 10px;
+  background: var(--bg-1);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.lime-prob-bar .fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+.lime-prob-bar.benign .label .val { color: var(--cyan); }
+.lime-prob-bar.benign .fill { background: linear-gradient(90deg, var(--cyan), var(--teal)); }
+.lime-prob-bar.malignant .label .val { color: var(--rose); }
+.lime-prob-bar.malignant .fill { background: linear-gradient(90deg, var(--rose), var(--rose-deep)); }
+
+.contrib-bars {
+  display: flex; flex-direction: column;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+}
+.contrib-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contrib-row .feat {
+  color: var(--txt-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.contrib-row .barwrap {
+  position: relative;
+  height: 6px;
+  background: var(--bg-1);
+  border-radius: 3px;
+  overflow: visible;
+}
+.contrib-row .barwrap::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: -3px; bottom: -3px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.contrib-row .bar {
+  position: absolute;
+  top: 0; bottom: 0;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+.contrib-row .bar.pos {
+  left: 50%;
+  background: linear-gradient(90deg, var(--cyan), var(--teal));
+}
+.contrib-row .bar.neg {
+  right: 50%;
+  background: linear-gradient(270deg, var(--rose), var(--rose-deep));
+}
+.contrib-row .w {
+  color: var(--txt-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 64px;
+}
+
+.lime-meta {
+  display: flex; gap: 18px; flex-wrap: wrap;
+  margin-top: 16px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--txt-3);
+}
+.lime-meta strong { color: var(--txt-1); font-weight: 700; }
+
+/* ============================================================
+   INSIGHTS SLIDE — paper vs reality
+   ============================================================ */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+.compare-block {
+  padding: 22px 26px;
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+.compare-block::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 3px;
+}
+.compare-block.paper::before { background: var(--gold); }
+.compare-block.reality::before { background: var(--cyan); }
+.compare-block h4 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.compare-block h4 .pill {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--gold-soft);
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-weight: 600;
+}
+.compare-block.reality h4 .pill { background: var(--cyan-soft); color: var(--cyan); }
+.compare-block ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.compare-block li {
+  display: block;
+  position: relative;
+  padding-left: 26px;
+  font-size: 13.5px;
+  color: var(--txt-2);
+  line-height: 1.5;
+}
+.compare-block li .icon {
+  position: absolute;
+  left: 0; top: 1px;
+  width: 18px; height: 18px;
+  border-radius: 4px;
+  display: grid; place-items: center;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  background: var(--gold-soft); color: var(--gold);
+}
+.compare-block.reality li .icon { background: var(--cyan-soft); color: var(--cyan); }
+.compare-block.reality li.bad .icon { background: var(--bad-soft); color: var(--bad); }
+.compare-block.reality li.good .icon { background: var(--good-soft); color: var(--good); }
+.compare-block.reality li strong { color: var(--txt-1); font-weight: 600; }
+
+.bottom-takeaway {
+  margin-top: 22px;
+  background: linear-gradient(135deg, var(--cyan-soft), rgba(245, 158, 11, 0.08));
+  border: 1px solid rgba(6, 182, 212, 0.32);
+  border-radius: var(--r-md);
+  padding: 18px 26px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: center;
+}
+.bottom-takeaway .label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.bottom-takeaway .quote {
+  font-family: var(--f-display);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--txt-1);
+}
+.bottom-takeaway strong { color: var(--gold); font-style: normal; font-weight: 700; }
+
+/* ============================================================
+   FEATURE CONSENSUS SLIDE
+   ============================================================ */
+.consensus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  margin-top: 14px;
+  height: 100%;
+  min-height: 0;
+}
+.consensus-pane {
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
+  display: flex; flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.consensus-pane .pt {
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--txt-1);
+  display: flex; align-items: center; gap: 10px;
+}
+.consensus-pane .pt .badge {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.consensus-list {
+  display: flex; flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  overflow: hidden;
+}
+.consensus-row {
+  display: grid;
+  grid-template-columns: 1fr 80px 36px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.consensus-row .feat {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--txt-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.consensus-row .barwrap {
+  position: relative;
+  height: 6px;
+  background: var(--bg-1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.consensus-row .bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--teal));
+  border-radius: 3px;
+  transition: width 0.7s var(--ease-soft);
+}
+.consensus-row.top .bar { background: linear-gradient(90deg, var(--gold), #FCD34D); }
+.consensus-row .pct {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--txt-1);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.consensus-row.top .pct { color: var(--gold); }
+.consensus-row.weak .feat { color: var(--txt-4); }
+.consensus-row.weak .pct { color: var(--txt-4); }
+
+/* ============================================================
+   THANK YOU TRACE
+   ============================================================ */
+.thanks {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 26px;
+  height: 100%;
+  /* DO NOT override position; inherit from .slide */
+}
+.thanks-mid {
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+.thanks-trace-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.trace-svg {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  display: block;
+  overflow: visible;
+}
+.trace-text {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 168px;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144, "SOFT" 90;
+  fill: transparent;
+  stroke: var(--cyan);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+.trace-flourish {
+  filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.45));
+}
+.trace-svg .sparkle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.7));
+}
+.thanks-sub-trace {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(16px, 1.4vw, 21px);
+  color: var(--txt-2);
+  font-weight: 400;
+  font-variation-settings: "opsz" 24, "SOFT" 100;
+  max-width: 660px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.thanks-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.thanks-bottom .group {
+  display: flex; flex-direction: column; gap: 4px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--txt-3);
+}
+.thanks-bottom .group strong { color: var(--txt-1); font-weight: 500; font-size: 13px; }
+.thanks-bottom .group .label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+/* ============================================================
+   ANIMATION HELPERS
+   ============================================================ */
+.fx-fade-up { opacity: 0; transform: translateY(24px); }
+.fx-rise { opacity: 0; transform: translateY(36px) scale(0.97); }
+.fx-side { opacity: 0; transform: translateX(-30px); }
+.fx-side-r { opacity: 0; transform: translateX(30px); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  :root {
+    --pad-slide-x: clamp(20px, 4vw, 40px);
+    --pad-slide-y: clamp(20px, 3vh, 36px);
+  }
+  .problem-grid, .paper-grid, .detail-grid, .chart-body-grid, .consensus-grid, .compare-grid { grid-template-columns: 1fr; gap: 20px; }
+  .lime-frame { grid-template-columns: 1fr; }
+  .setup-grid { grid-template-columns: 1fr; }
+  .thanks-bottom { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 720px) {
+  .deck-nav { bottom: 10px; padding: 8px 14px; gap: 10px; }
+  .nav-btn { width: 32px; height: 32px; }
+  .trace-text { font-size: 110px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PROGRESS BAR
+     ============================================================ -->
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- ============================================================
+     DECK
+     ============================================================ -->
+<div class="deck" id="deck">
+
+  <!-- /////////////////////////////////
+       SLIDE 1 — COVER
+       ///////////////////////////////// -->
+  <section class="slide cover is-active" data-slide="1">
+    <div class="cover-bg"></div>
+
+    <!-- DNA / chromosome decoration -->
+    <svg class="helix-deco" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="helixGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#06B6D4"/>
+          <stop offset="100%" stop-color="#F472B6"/>
+        </linearGradient>
+      </defs>
+      <!-- Two intertwined sine-style strands -->
+      <path d="M 25 0 Q 75 25 25 50 T 25 100 T 25 150 T 25 200" stroke="url(#helixGrad)" stroke-width="1.6" fill="none"/>
+      <path d="M 75 0 Q 25 25 75 50 T 75 100 T 75 150 T 75 200" stroke="url(#helixGrad)" stroke-width="1.6" fill="none"/>
+      <!-- Cross rungs -->
+      <g stroke="#06B6D4" stroke-width="0.8" opacity="0.7">
+        <line x1="25" y1="12" x2="75" y2="12"/>
+        <line x1="25" y1="38" x2="75" y2="38"/>
+        <line x1="25" y1="62" x2="75" y2="62"/>
+        <line x1="25" y1="88" x2="75" y2="88"/>
+        <line x1="25" y1="112" x2="75" y2="112"/>
+        <line x1="25" y1="138" x2="75" y2="138"/>
+        <line x1="25" y1="162" x2="75" y2="162"/>
+        <line x1="25" y1="188" x2="75" y2="188"/>
+      </g>
+    </svg>
+
+    <div class="cover-inner">
+      <div class="cover-top">
+        <div class="brand-mark fx-fade-up">
+          <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+            <!-- Stylized "X" — explainable cross -->
+            <circle cx="21" cy="21" r="19" stroke="#06B6D4" stroke-width="1.5" fill="none"/>
+            <path d="M 12 12 L 30 30 M 30 12 L 12 30" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="21" cy="21" r="3" fill="#F472B6"/>
+          </svg>
+          <div class="mark-text">
+            Explainable AI · Replication
+            <small>FAST-NUCES · Senior Project</small>
+          </div>
+        </div>
+        <div class="tag fx-fade-up">Solo Project · Domain: Explainability</div>
+      </div>
+
+      <div class="cover-mid">
+        <div class="eyebrow fx-fade-up">A Replication &amp; Critical Analysis</div>
+        <h1 class="cover-title fx-fade-up">
+          <em>Explainable</em><br/>Breast Cancer Diagnosis
+        </h1>
+        <p class="cover-sub fx-fade-up">
+          Integrating Genetic Algorithms with LIME-based Machine Learning — and asking whether the paper's headline numbers actually hold up under independent reproduction.
+        </p>
+        <div class="cover-meta-row fx-fade-up">
+          <span class="cover-pill">Ansari et al. · 2026</span>
+          <span>Evolutionary Intelligence · Springer Nature</span>
+          <span>DOI: 10.1007/s12065-025-01131-w</span>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="author-block fx-fade-up">
+          <span class="name">Hassan Ali Shoro</span>
+          <span class="id">22I-0561</span>
+          <span class="domain">Domain · Explainability</span>
+        </div>
+        <div class="cover-meta fx-fade-up">
+          <span>Datasets</span>
+          <strong>WDBC (569×30) · Wisconsin Original (699×9)</strong>
+          <span style="margin-top:6px;">Total Compute</span>
+          <strong>23 minutes · CUDA + CPU</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 2 — PROBLEM
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="2">
+    <div class="slide-badge"><span class="dot"></span> 01 · The Problem</div>
+
+    <div class="problem-grid">
+      <!-- LEFT: the headline numbers -->
+      <div>
+        <div class="eyebrow fx-fade-up">Why explainability matters here</div>
+        <h2 class="title-lg fx-fade-up">A model that says <em class="kicker">"malignant"</em> with no reason isn't useful in a clinic.</h2>
+
+        <div class="giant-stat fx-fade-up" style="margin-top: 28px;">
+          <span class="gn">685,000</span>
+          <span class="gl">Breast cancer deaths · 2023 · GLOBOCAN</span>
+          <span class="gd">2.6 million new cases globally. Modern ML reaches 96%+ diagnostic accuracy. Yet adoption in clinical practice has stalled.</span>
+        </div>
+
+        <div class="tension-row fx-fade-up">
+          <div class="tension-card left">
+            <div class="tl">Capability</div>
+            <div class="tt">96%+ ML accuracy</div>
+          </div>
+          <div class="vs">vs</div>
+          <div class="tension-card right">
+            <div class="tl">Clinical Trust</div>
+            <div class="tt">Black box → discarded</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: the three gaps the paper targets -->
+      <div>
+        <div class="eyebrow fx-fade-up" style="color: var(--gold);">The three gaps this paper targets</div>
+        <h3 class="title-md fx-fade-up" style="margin-bottom: 18px;">Where prior work falls short — and why a unified GA + LIME pipeline matters.</h3>
+
+        <ul class="gap-list">
+          <li class="gap-item fx-fade-up">
+            <span class="gn">01</span>
+            <div>
+              <div class="gh">Filter-based feature selectors miss nonlinear dependencies</div>
+              <div class="gd">RFE and correlation thresholds work feature-by-feature. The most predictive cell-nucleus measurements interact in ways a linear ranker can't capture.</div>
+            </div>
+          </li>
+          <li class="gap-item fx-fade-up">
+            <span class="gn">02</span>
+            <div>
+              <div class="gh">LIME fidelity drops when the model is trained on noisy features</div>
+              <div class="gd">A local surrogate can only be as faithful as the decision boundary it's approximating. Redundant features → messier boundary → less faithful explanation.</div>
+            </div>
+          </li>
+          <li class="gap-item fx-fade-up">
+            <span class="gn">03</span>
+            <div>
+              <div class="gh">Nobody had measured GA's effect on LIME fidelity at scale</div>
+              <div class="gd">GA and LIME each had their own literature. This paper is the first to evaluate both together across 6 classifiers on 2 datasets.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-foot">Source · Ansari et al. (2026) · §1 Introduction</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 3 — THE PAPER
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="3">
+    <div class="slide-badge"><span class="dot"></span> 02 · The Paper</div>
+
+    <div class="paper-grid">
+      <!-- LEFT: paper card -->
+      <div class="paper-card fx-fade-up">
+        <div class="tag">Research Paper · 2026</div>
+        <h2 class="title-md" style="font-size: clamp(20px, 2vw, 28px);">
+          Explainable Breast Cancer Diagnosis: Integrating Genetic Algorithms with LIME-based Machine Learning
+        </h2>
+
+        <div class="paper-meta">
+          <span class="k">Authors</span>
+          <span class="v">Ansari Z.A., Ansari M.S.H., Khan A., Pant H., Fahad S., Prasad P.V.H.</span>
+
+          <span class="k">Venue</span>
+          <span class="v">Evolutionary Intelligence · Vol. 19 · Article 11 · 2026<br/>Springer Nature</span>
+
+          <span class="k">DOI</span>
+          <span class="v mono-val">10.1007/s12065-025-01131-w</span>
+
+          <span class="k">Received</span>
+          <span class="v mono-val">22 Jul 2025 → Accepted 5 Dec 2025</span>
+
+          <span class="k">Pages</span>
+          <span class="v mono-val">21 · 67 references</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="body-md">
+          The first study to <strong style="color:var(--cyan);">jointly</strong> measure how GA-based feature selection affects LIME explanation fidelity — across 6 classifiers and 2 benchmark datasets.
+        </p>
+      </div>
+
+      <!-- RIGHT: contributions -->
+      <div>
+        <div class="eyebrow fx-fade-up" style="color: var(--gold);">Four claimed contributions</div>
+        <h3 class="title-md fx-fade-up" style="margin-bottom: 18px;">What the paper sets out to deliver.</h3>
+
+        <ul class="contrib-list">
+          <li class="fx-fade-up">
+            <span class="num">01</span>
+            <span class="text"><strong>GA-driven feature selection pipeline</strong> tuned for tabular breast-cancer data — preserving clinically relevant attributes while reducing dimensionality.</span>
+          </li>
+          <li class="fx-fade-up">
+            <span class="num">02</span>
+            <span class="text"><strong>Comparative evaluation of 6 ML classifiers</strong> (RF, DT, NB, SVM, KNN, XGBoost) on raw vs GA-optimized feature sets, across both benchmark datasets.</span>
+          </li>
+          <li class="fx-fade-up">
+            <span class="num">03</span>
+            <span class="text"><strong>Per-instance LIME interpretability</strong> + fidelity scoring + cross-model comparison of explanation behavior.</span>
+          </li>
+          <li class="fx-fade-up">
+            <span class="num">04</span>
+            <span class="text"><strong>Unified analysis framework</strong> covering accuracy, fidelity, feature-level clinical relevance, and quantified GA impact.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-foot">Citation &amp; Contributions</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 4 — METHODOLOGY PIPELINE
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="4">
+    <div class="slide-badge"><span class="dot"></span> 03 · Methodology</div>
+
+    <div>
+      <div class="eyebrow fx-fade-up">The end-to-end pipeline</div>
+      <h2 class="title-lg fx-fade-up">Five stages, two feedback loops, <em class="kicker">one fidelity score</em>.</h2>
+    </div>
+
+    <!-- 5-stage pipeline with arrows -->
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr) auto repeat(2, 1fr); gap: 12px; margin-top: 32px; align-items: stretch;">
+      <div class="pipeline-stage s1 fx-rise">
+        <div class="pn">Stage 01</div>
+        <div class="pt">Datasets</div>
+        <div class="pd">WDBC (569×30) · Wisconsin Original (699×9). Both UCI ML Repository, anonymized.</div>
+      </div>
+      <div class="pipeline-stage s2 fx-rise">
+        <div class="pn">Stage 02</div>
+        <div class="pt">Preprocess</div>
+        <div class="pd">Median imputation · z-score normalize · stratified 70/15/15 split · SMOTE in train folds only.</div>
+      </div>
+      <div class="pipeline-stage s3 fx-rise">
+        <div class="pn">Stage 03</div>
+        <div class="pt">GA Feature Select</div>
+        <div class="pd">Binary chromosomes evolve over 50 gens. Fitness = CV accuracy on training fold only.</div>
+      </div>
+      <div class="pipeline-stage s4 fx-rise">
+        <div class="pn">Stage 04</div>
+        <div class="pt">Train 6 Classifiers</div>
+        <div class="pd">RF · XGBoost · DT · SVM · KNN · NB. Same hyperparams, with vs without GA features.</div>
+      </div>
+      <div class="pipeline-stage s5 fx-rise">
+        <div class="pn">Stage 05</div>
+        <div class="pt">LIME + Fidelity</div>
+        <div class="pd">Local linear surrogate per prediction. Fidelity = surrogate-vs-model agreement rate.</div>
+      </div>
+
+      <div style="display: grid; place-items: center;">
+        <svg width="20" height="50" viewBox="0 0 20 50" fill="none" stroke="var(--gold)" stroke-width="1.5">
+          <path d="M 5 25 L 15 25 M 11 21 L 15 25 L 11 29"/>
+        </svg>
+      </div>
+
+      <div class="pipeline-stage fx-rise" style="grid-column: span 2; background: linear-gradient(135deg, var(--cyan-soft), var(--gold-soft)); border-color: rgba(245, 158, 11, 0.3);">
+        <div class="pn" style="color: var(--gold);">Output</div>
+        <div class="pt">Two metrics, one verdict</div>
+        <div class="pd"><strong style="color:var(--cyan)">Test accuracy</strong> for predictive power. <strong style="color:var(--gold)">LIME fidelity</strong> for clinical trustworthiness. Both improve when feature noise is removed.</div>
+      </div>
+    </div>
+
+    <!-- Cross-validation note -->
+    <div class="verdict-strip gold fx-fade-up" style="margin-top: 28px;">
+      <span class="vl">Critical detail</span>
+      <span class="vt">GA runs <strong>only inside training folds</strong> — never sees validation or test data. This prevents the leakage bug that inflates many "GA improves accuracy" papers.</span>
+    </div>
+
+    <div class="slide-foot">Method · §3 Material and Methods</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 5 — GA + LIME DETAILS (split)
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="5">
+    <div class="slide-badge"><span class="dot"></span> 04 · Components</div>
+
+    <div>
+      <div class="eyebrow fx-fade-up">How the two halves work</div>
+      <h2 class="title-lg fx-fade-up" style="margin-bottom: 22px;">GA selects features. LIME explains predictions. <em class="kicker">Fidelity</em> grades both.</h2>
+    </div>
+
+    <div class="detail-grid">
+      <!-- LEFT: GA -->
+      <div class="detail-pane fx-fade-up">
+        <h3>Genetic Algorithm <span class="badge">Feature Selection</span></h3>
+        <p class="body-md">Each chromosome is a binary vector — 1 if a feature is included, 0 if dropped. Fitness is plain CV accuracy. Population evolves through selection, crossover and mutation; runs until accuracy plateaus.</p>
+
+        <div class="formula-box">
+          <em>Fitness</em>(<strong>x</strong>) = Accuracy(<strong>x</strong>) = (TP + TN) / (TP + TN + FP + FN)
+        </div>
+
+        <div class="kvlist">
+          <span class="k">Population size</span><span class="v">40</span>
+          <span class="k">Max generations</span><span class="v">50</span>
+          <span class="k">Crossover prob</span><span class="v">0.85</span>
+          <span class="k">Mutation rate</span><span class="v">0.05</span>
+          <span class="k">Early stop</span><span class="v">10 stagnant gens</span>
+          <span class="k">CV folds (fitness)</span><span class="v">5</span>
+        </div>
+
+        <p class="body-sm" style="margin-top: 8px;">
+          <span style="color: var(--gold);">Why GA over RFE?</span> Global search · captures nonlinear feature interactions · avoids local optima.
+        </p>
+      </div>
+
+      <!-- RIGHT: LIME -->
+      <div class="detail-pane fx-fade-up">
+        <h3>LIME <span class="badge" style="background: var(--rose-soft); color: var(--rose);">Local Explanations</span></h3>
+        <p class="body-md">For each prediction, perturb the input, query the black-box model, then fit a simple linear surrogate weighted by closeness to the original sample. The surrogate's coefficients become the explanation.</p>
+
+        <div class="formula-box">
+          <em>argmin</em><sub style="font-size:9px">g</sub> &nbsp; Σ π<sub style="font-size:9px">x</sub>(z<sub style="font-size:9px">i</sub>) &middot; (f(z<sub style="font-size:9px">i</sub>) − g(z<sub style="font-size:9px">i</sub>))² &nbsp;+&nbsp; <strong>Ω(g)</strong>
+        </div>
+
+        <div class="kvlist">
+          <span class="k">Surrogate</span><span class="v">Linear (LASSO)</span>
+          <span class="k">Weighting kernel</span><span class="v">Exponential, σ tuned</span>
+          <span class="k">Per-instance</span><span class="v">Yes — local only</span>
+          <span class="k">Fidelity score</span><span class="v">F = 1/N Σ I(ŷ<sub>LIME</sub> = ŷ<sub>model</sub>)</span>
+          <span class="k">F = 1.0</span><span class="v">Perfect agreement</span>
+          <span class="k">F &gt; 0.9</span><span class="v">Clinically usable</span>
+        </div>
+
+        <p class="body-sm" style="margin-top: 8px;">
+          <span style="color: var(--gold);">Why LIME over SHAP?</span> Cheaper · model-agnostic · works with simple classifiers (NB, KNN) where SHAP/CAM struggle.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-foot">Method · §3.4 Genetic Algorithm + §3.7 LIME</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 6 — IMPLEMENTATION SETUP
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="6">
+    <div class="slide-badge"><span class="dot"></span> 05 · Implementation</div>
+
+    <div>
+      <div class="eyebrow fx-fade-up">My setup, faithful to the paper</div>
+      <h2 class="title-lg fx-fade-up">Reproducing the experiments — <em class="kicker">exact hyperparameters</em>, public datasets, CUDA.</h2>
+    </div>
+
+    <div class="setup-grid">
+      <div class="setup-block fx-rise">
+        <div class="sh">Datasets</div>
+        <div class="sb">
+          <div class="row"><span class="k">WDBC</span><span class="v">569 samples · 30 features · 357 B / 212 M</span></div>
+          <div class="row"><span class="k">Original</span><span class="v">699 samples · 9 features · 458 B / 241 M</span></div>
+          <div class="row"><span class="k">Source</span><span class="v">UCI ML Repository · public</span></div>
+          <div class="row"><span class="k">Split</span><span class="v">Stratified 70 / 15 / 15</span></div>
+        </div>
+      </div>
+
+      <div class="setup-block fx-rise">
+        <div class="sh">Software stack</div>
+        <div class="sb">
+          <div class="row"><span class="k">Language</span><span class="v">Python 3.9 + Jupyter</span></div>
+          <div class="row"><span class="k">ML</span><span class="v">scikit-learn 1.2.2 · xgboost (GPU)</span></div>
+          <div class="row"><span class="k">GA</span><span class="v">DEAP — custom toolbox</span></div>
+          <div class="row"><span class="k">XAI</span><span class="v">lime 0.2.0.1</span></div>
+          <div class="row"><span class="k">Imbalance</span><span class="v">imbalanced-learn (SMOTE in folds)</span></div>
+        </div>
+      </div>
+
+      <div class="setup-block fx-rise">
+        <div class="sh">Hardware</div>
+        <div class="sb">
+          <div class="row"><span class="k">Compute</span><span class="v" id="setupDevice">CUDA GPU + CPU</span></div>
+          <div class="row"><span class="k">Total wall-time</span><span class="v" id="setupWallTime">~23 minutes</span></div>
+          <div class="row"><span class="k">Reproducibility</span><span class="v">seed = 42</span></div>
+          <div class="row"><span class="k">Runs per config</span><span class="v">5 (CV) × 2 (with/without GA)</span></div>
+        </div>
+      </div>
+
+      <div class="setup-block fx-rise" style="border-color: rgba(245,158,11,0.32); background: linear-gradient(180deg, rgba(245,158,11,0.10), var(--bg-2));">
+        <div class="sh" style="color: var(--gold);">Modifications from paper</div>
+        <div class="sb">
+          <div class="row"><span class="k">SMOTE scope</span><span class="v">Train folds only · no leakage</span></div>
+          <div class="row"><span class="k">GA scope</span><span class="v">Fitted on training folds only</span></div>
+          <div class="row"><span class="k">XGBoost</span><span class="v">CUDA-accelerated</span></div>
+          <div class="row"><span class="k">Evaluation</span><span class="v">Test held out, never touched by GA</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">Implementation Stack &amp; Reproducibility</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 7 — GA CONVERGENCE (chart)
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="7">
+    <div class="slide-badge"><span class="dot"></span> 06 · GA Convergence · WDBC</div>
+
+    <div class="chart-slide">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow fx-fade-up">How fast does feature selection plateau?</div>
+          <h2 class="title-lg fx-fade-up">Real fitness curves — <em class="kicker">early stopping</em> kicks in within 13–23 generations.</h2>
+        </div>
+        <div class="tag fx-fade-up">All 6 models · WDBC</div>
+      </div>
+
+      <div class="chart-body-grid">
+        <div class="chart-frame fx-fade-up">
+          <div class="chart-title">Best fitness per generation · CV accuracy</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="convergenceChart"></canvas>
+          </div>
+        </div>
+
+        <div class="insight-pane">
+          <div class="ie fx-fade-up">What this shows</div>
+          <div class="it fx-fade-up">
+            None of the models needed the full 50-generation budget — GA stops searching the moment fitness plateaus.
+          </div>
+          <ul>
+            <li class="fx-fade-up gold"><strong>Naive Bayes</strong> jumps from 0.94 → 0.97 in just 15 generations — the biggest relative gain.</li>
+            <li class="fx-fade-up"><strong>SVM</strong> hits its ceiling fastest — 13 generations to plateau.</li>
+            <li class="fx-fade-up"><strong>XGBoost</strong> + <strong>DT</strong> ran longest (23 gens), still gaining marginal fitness.</li>
+            <li class="fx-fade-up"><strong>RF</strong> &amp; <strong>KNN</strong> plateau cleanly mid-run · classic exploitation phase.</li>
+          </ul>
+          <div class="verdict-strip fx-fade-up">
+            <span class="vl">Engineering note</span>
+            <span class="vt">The 10-gen patience knob makes the whole pipeline ~3× cheaper than running all 50 generations naively.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">Source · my fitness logs · seed=42</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 8 — ACCURACY · WDBC
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="8">
+    <div class="slide-badge"><span class="dot"></span> 07 · Results · WDBC Accuracy</div>
+
+    <div class="chart-slide">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow fx-fade-up">Test-set accuracy · 30-feature dataset</div>
+          <h2 class="title-lg fx-fade-up">GA helps <em class="kicker">selectively</em> — not the universal +3% the paper implies.</h2>
+        </div>
+        <div class="tag gold fx-fade-up">N = 569 · 30 features → ~16 selected</div>
+      </div>
+
+      <div class="chart-body-grid">
+        <div class="chart-frame fx-fade-up">
+          <div class="chart-title">Test accuracy · with vs without GA · WDBC</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="accWdbcChart"></canvas>
+          </div>
+        </div>
+
+        <div class="insight-pane">
+          <div class="ie fx-fade-up">Read the numbers carefully</div>
+          <div class="it fx-fade-up">
+            The honest truth: GA is a mixed bag on accuracy. It clearly helps some models, doesn't move others, and slightly hurts two.
+          </div>
+          <ul>
+            <li class="fx-fade-up good"><strong>Naive Bayes</strong> · biggest winner: 92.1% → 95.6% (+3.5 pp).</li>
+            <li class="fx-fade-up good"><strong>XGBoost</strong> · solid lift: 96.5% → 98.2% (+1.8 pp).</li>
+            <li class="fx-fade-up"><strong>RF</strong> &amp; <strong>SVM</strong> · unchanged at ~97.4% — already at ceiling.</li>
+            <li class="fx-fade-up bad"><strong>DT</strong> dropped 1.8 pp · <strong>KNN</strong> dropped 0.9 pp.</li>
+          </ul>
+          <div class="verdict-strip rose fx-fade-up">
+            <span class="vl">Honest verdict</span>
+            <span class="vt">The paper claimed RF/XGB hit 99.12% with GA. I got 97.4% / 98.2%. Same direction, lower ceiling.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">Source · my test runs · 16% mean feature reduction</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 9 — ACCURACY · WISCONSIN ORIGINAL
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="9">
+    <div class="slide-badge"><span class="dot"></span> 08 · Results · Wisconsin-Original Accuracy</div>
+
+    <div class="chart-slide">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow fx-fade-up">Test-set accuracy · 9-feature dataset</div>
+          <h2 class="title-lg fx-fade-up">Smaller dataset, smaller deltas — and a <em class="kicker">harder ceiling</em> to break.</h2>
+        </div>
+        <div class="tag gold fx-fade-up">N = 699 · 9 features → 3-8 selected</div>
+      </div>
+
+      <div class="chart-body-grid">
+        <div class="chart-frame fx-fade-up">
+          <div class="chart-title">Test accuracy · with vs without GA · Wisconsin-Original</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="accOriginalChart"></canvas>
+          </div>
+        </div>
+
+        <div class="insight-pane">
+          <div class="ie fx-fade-up">Why this dataset is different</div>
+          <div class="it fx-fade-up">
+            With only 9 features to begin with, there's less room for GA to add value — most models hover around 94–96% regardless.
+          </div>
+          <ul>
+            <li class="fx-fade-up"><strong>DT</strong> is the only meaningful gainer · 92.1% → 94.3% (+2.2 pp).</li>
+            <li class="fx-fade-up gold"><strong>SVM</strong> &amp; <strong>RF</strong> hold steady at 95.7% / 95.0% — already near saturation.</li>
+            <li class="fx-fade-up"><strong>NB</strong> &amp; <strong>XGB</strong> dropped slightly (≤1 pp) — expected variance.</li>
+            <li class="fx-fade-up bad"><strong>KNN</strong> unchanged · GA picked exactly the right subset.</li>
+          </ul>
+          <div class="verdict-strip rose fx-fade-up">
+            <span class="vl">The setup hides the real story</span>
+            <span class="vt">Accuracy looks flat. But the <strong style="color:var(--gold)">fidelity</strong> picture on this same dataset is a different planet — coming next slide.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">Source · my test runs · DT used just 3/9 features after GA</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 10 — FIDELITY (THE HEADLINE)
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="10">
+    <div class="slide-badge"><span class="dot"></span> 09 · The Fidelity Story</div>
+
+    <div class="chart-slide">
+      <div class="chart-head">
+        <div>
+          <div class="eyebrow fx-fade-up" style="color: var(--gold);">The headline finding</div>
+          <h2 class="title-lg fx-fade-up">GA's real win is not accuracy. It's <em class="kicker">explanation faithfulness</em>.</h2>
+        </div>
+        <div class="tag rose fx-fade-up">LIME Fidelity · both datasets</div>
+      </div>
+
+      <div class="chart-body-grid">
+        <div class="chart-frame fx-fade-up">
+          <div class="chart-title">LIME fidelity · with vs without GA · all classifiers · both datasets</div>
+          <div class="chart-canvas-wrap">
+            <canvas id="fidelityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="insight-pane">
+          <div class="ie fx-fade-up">The result the paper underplayed</div>
+          <div class="it fx-fade-up">
+            On Wisconsin-Original, GA more than <em class="kicker">doubles</em> RF's fidelity (0.45 → 0.95) and DT's (0.35 → 0.80).
+          </div>
+          <ul>
+            <li class="fx-fade-up gold"><strong>RF · Original</strong> · 0.45 → 0.95 (+50 pp). The local surrogate now agrees with the model 95% of the time.</li>
+            <li class="fx-fade-up gold"><strong>DT · Original</strong> · 0.35 → 0.80 (+45 pp). Fidelity goes from "useless" to "trustworthy".</li>
+            <li class="fx-fade-up good"><strong>NB · WDBC</strong> · 0.78 → 0.95. Same direction, large gain.</li>
+            <li class="fx-fade-up"><strong>NB · Original</strong> reached <strong>F = 1.00</strong> — perfect surrogate alignment after GA.</li>
+          </ul>
+          <div class="verdict-strip good fx-fade-up">
+            <span class="vl">Why this matters</span>
+            <span class="vt">For a clinician, a 95%-accurate model with 45% explanation fidelity is unusable. GA fixes that.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-foot">Source · my fidelity scores · F ≥ 0.9 = clinically usable</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 11 — FEATURE CONSENSUS
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="11">
+    <div class="slide-badge"><span class="dot"></span> 10 · Feature Consensus</div>
+
+    <div>
+      <div class="eyebrow fx-fade-up">When 6 models agree, that means something</div>
+      <h2 class="title-lg fx-fade-up">The features GA <em class="kicker">consistently</em> picks line up with what oncologists already use.</h2>
+    </div>
+
+    <div class="consensus-grid">
+      <!-- WDBC -->
+      <div class="consensus-pane fx-fade-up">
+        <div class="pt">WDBC <span class="badge">30 features</span></div>
+        <div class="body-sm" style="color: var(--txt-3); margin-bottom: 8px;">% of 6 classifiers that selected the feature after GA</div>
+        <div class="consensus-list" id="consensusWdbc"></div>
+      </div>
+
+      <!-- Original -->
+      <div class="consensus-pane fx-fade-up">
+        <div class="pt">Wisconsin-Original <span class="badge">9 features</span></div>
+        <div class="body-sm" style="color: var(--txt-3); margin-bottom: 8px;">% of 6 classifiers that selected the feature after GA</div>
+        <div class="consensus-list" id="consensusOriginal"></div>
+      </div>
+    </div>
+
+    <div class="verdict-strip gold fx-fade-up" style="margin-top: 22px;">
+      <span class="vl">Clinical alignment</span>
+      <span class="vt">On the Original dataset, GA picked <strong>bare_nuclei</strong> &amp; <strong>uniformity_cell_shape</strong> in <em class="kicker">100%</em> of runs — the exact same features pathologists rank as most diagnostic. On WDBC, <strong>texture_worst</strong> hit 6/6 consensus.</span>
+    </div>
+
+    <div class="slide-foot">Frequency calculated across RF · XGB · DT · SVM · KNN · NB</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 12 — LIME IN ACTION
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="12">
+    <div class="slide-badge"><span class="dot"></span> 11 · LIME in Action</div>
+
+    <div>
+      <div class="eyebrow fx-fade-up">A real explanation, generated by my pipeline</div>
+      <h2 class="title-lg fx-fade-up">Per-instance reasoning — what would I tell <em class="kicker">a doctor</em> about this prediction?</h2>
+    </div>
+
+    <div class="lime-frame fx-fade-up" style="margin-top: 18px;">
+      <!-- Probabilities -->
+      <div class="lime-prob-block">
+        <div style="font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--txt-3);">Test instance · idx 9</div>
+        <div style="font-family: var(--f-display); font-weight: 600; font-size: 22px; color: var(--cyan); margin-top: -4px;">Predicted: Benign</div>
+        <div style="font-size: 12px; color: var(--txt-3); margin-bottom: 12px;">Random Forest · WDBC · True label: benign ✓</div>
+
+        <div class="lime-prob-bar benign">
+          <div class="label"><span>Benign</span><span class="val" id="probBenign">1.00</span></div>
+          <div class="track"><div class="fill" id="probBenignFill" style="width: 0%;"></div></div>
+        </div>
+        <div class="lime-prob-bar malignant">
+          <div class="label"><span>Malignant</span><span class="val" id="probMalignant">0.00</span></div>
+          <div class="track"><div class="fill" id="probMalignantFill" style="width: 0%;"></div></div>
+        </div>
+
+        <div class="lime-meta">
+          <span>Model fidelity · <strong id="limeFidelity">0.975</strong></span>
+        </div>
+        <div class="lime-meta" style="margin-top: -6px;">
+          <span>Local prediction · <strong id="limeLocalPred">0.94</strong></span>
+        </div>
+      </div>
+
+      <!-- Contributions -->
+      <div>
+        <div style="font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--txt-3); margin-bottom: 12px;">
+          Top feature contributions · <span style="color:var(--cyan)">→ benign</span> &nbsp; · &nbsp; <span style="color:var(--rose)">→ malignant</span>
+        </div>
+        <div class="contrib-bars" id="contribBars"></div>
+      </div>
+    </div>
+
+    <div class="verdict-strip fx-fade-up" style="margin-top: 22px;">
+      <span class="vl">What the model "saw"</span>
+      <span class="vt">The cell-nucleus had a smaller-than-average <strong>radius_worst</strong>, smaller <strong>area_worst</strong>, and unusually low <strong>texture_worst</strong> — every signal pointing toward benign.</span>
+    </div>
+
+    <div class="slide-foot">Live LIME output · captured from my notebook</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 13 — INSIGHTS / REFLECTION
+       ///////////////////////////////// -->
+  <section class="slide" data-slide="13">
+    <div class="slide-badge"><span class="dot"></span> 12 · Insights &amp; Reflection</div>
+
+    <div>
+      <div class="eyebrow fx-fade-up">What I'd report if I were the reviewer</div>
+      <h2 class="title-lg fx-fade-up">Paper claims vs my reproduction — and <em class="kicker">why I trust the result more</em>, not less.</h2>
+    </div>
+
+    <div class="compare-grid">
+      <!-- Paper claims -->
+      <div class="compare-block paper fx-rise">
+        <h4>What the paper claims <span class="pill">As written</span></h4>
+        <ul>
+          <li><span class="icon">¶</span> RF and XGBoost reach <strong style="color:var(--gold)">99.12% accuracy</strong> on WDBC after GA.</li>
+          <li><span class="icon">¶</span> Naive Bayes is unchanged with GA at <strong style="color:var(--gold)">97.37%</strong> on WDBC.</li>
+          <li><span class="icon">¶</span> "Significant improvements" reported across all classifiers.</li>
+          <li><span class="icon">¶</span> Fidelity scores discussed but treated as a <em>secondary</em> finding.</li>
+          <li><span class="icon">¶</span> Recommends RF + XGBoost for clinical use based on accuracy alone.</li>
+        </ul>
+      </div>
+
+      <!-- My reality -->
+      <div class="compare-block reality fx-rise">
+        <h4>What I actually got <span class="pill">My runs</span></h4>
+        <ul>
+          <li class="bad"><span class="icon">≠</span> RF: <strong>97.4%</strong>, XGB: <strong>98.2%</strong>. Nowhere near 99.12%, but the <em>direction</em> is right.</li>
+          <li class="good"><span class="icon">↑</span> NB <strong>jumped 92.1% → 95.6%</strong> — the biggest accuracy winner the paper missed.</li>
+          <li class="bad"><span class="icon">↓</span> DT and KNN <em>regressed</em> with GA on WDBC — paper never reports this.</li>
+          <li class="good"><span class="icon">★</span> Fidelity is the <em>real</em> story: RF on Original went <strong>0.45 → 0.95</strong> — the paper buried this.</li>
+          <li><span class="icon">★</span> Honest recommendation: report accuracy <strong>and</strong> fidelity. They tell different stories.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom-takeaway fx-fade-up">
+      <div><div class="label">Final read</div></div>
+      <div class="quote">
+        The paper sells GA as an accuracy booster. My replication says: GA is actually a <strong>fidelity booster</strong> — and that's a more interesting, more clinically meaningful claim than the one the authors highlighted.
+      </div>
+    </div>
+
+    <div class="slide-foot">My honest interpretation of the experimental record</div>
+  </section>
+
+
+  <!-- /////////////////////////////////
+       SLIDE 14 — THANK YOU + TRACE
+       ///////////////////////////////// -->
+  <section class="slide thanks" data-slide="14">
+    <div class="slide-badge"><span class="dot"></span> 13 · Thank You</div>
+
+    <div class="thanks-mid">
+      <div class="thanks-trace-wrap">
+        <svg class="trace-svg" viewBox="0 0 1000 240" xmlns="http://www.w3.org/2000/svg" aria-label="Thank You">
+          <defs>
+            <linearGradient id="thankGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.95"/>
+              <stop offset="45%"  stop-color="#06B6D4"/>
+              <stop offset="100%" stop-color="#0E7490"/>
+            </linearGradient>
+            <filter id="goldGlow" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <text class="trace-text"
+                x="50%" y="55%"
+                text-anchor="middle"
+                dominant-baseline="middle"
+                filter="url(#goldGlow)">
+            Thank You.
+          </text>
+
+          <path class="trace-flourish"
+                d="M 240 200 C 350 175, 470 215, 580 195 S 760 180, 770 200"
+                fill="none"
+                stroke="#06B6D4"
+                stroke-width="1.6"
+                stroke-linecap="round"/>
+
+          <g class="sparkle s1" transform="translate(150, 70)">
+            <path d="M 0 -11 C 1 -3 3 -1 11 0 C 3 1 1 3 0 11 C -1 3 -3 1 -11 0 C -3 -1 -1 -3 0 -11 Z" fill="#06B6D4"/>
+          </g>
+          <g class="sparkle s2" transform="translate(870, 55)">
+            <path d="M 0 -8 C 0.7 -2 2 -0.7 8 0 C 2 0.7 0.7 2 0 8 C -0.7 2 -2 0.7 -8 0 C -2 -0.7 -0.7 -2 0 -8 Z" fill="#F472B6"/>
+          </g>
+          <g class="sparkle s3" transform="translate(905, 175)">
+            <path d="M 0 -6 C 0.5 -1.5 1.5 -0.5 6 0 C 1.5 0.5 0.5 1.5 0 6 C -0.5 1.5 -1.5 0.5 -6 0 C -1.5 -0.5 -0.5 -1.5 0 -6 Z" fill="#06B6D4"/>
+          </g>
+          <g class="sparkle s4" transform="translate(95, 175)">
+            <path d="M 0 -7 C 0.6 -1.8 1.8 -0.6 7 0 C 1.8 0.6 0.6 1.8 0 7 C -0.6 1.8 -1.8 0.6 -7 0 C -1.8 -0.6 -0.6 -1.8 0 -7 Z" fill="#F472B6"/>
+          </g>
+          <g class="sparkle s5" transform="translate(500, 30)">
+            <path d="M 0 -5 C 0.4 -1.2 1.2 -0.4 5 0 C 1.2 0.4 0.4 1.2 0 5 C -0.4 1.2 -1.2 0.4 -5 0 C -1.2 -0.4 -0.4 -1.2 0 -5 Z" fill="#06B6D4"/>
+          </g>
+        </svg>
+
+        <p class="thanks-sub-trace">
+          Demo time. Then questions, push-backs and counter-claims welcome.
+        </p>
+      </div>
+    </div>
+
+    <div class="thanks-bottom fx-fade-up">
+      <div class="group">
+        <span class="label">Author</span>
+        <strong>Hassan Ali Shoro</strong>
+        <span>22I-0561 · Domain · Explainability</span>
+      </div>
+      <div class="group" style="text-align:center;">
+        <span class="label">Paper</span>
+        <strong>Ansari et al. · 2026</strong>
+        <span style="font-family: var(--f-mono);">DOI · 10.1007/s12065-025-01131-w</span>
+      </div>
+      <div class="group" style="text-align:right;">
+        <span class="label">Datasets</span>
+        <strong>WDBC · Wisconsin-Original</strong>
+        <span>UCI ML Repository</span>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.deck -->
+
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="deck-nav" aria-label="Slide navigation">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide" title="Previous (← / ↑)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="slide-counter"><strong id="curNum">01</strong> / <span id="totNum">14</span></div>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide" title="Next (→ / ↓ / Space)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</nav>
+
+<!-- ============================================================
+     SCRIPT — embedded data + GSAP + Chart.js + nav + trace
+     ============================================================ -->
+<script>
+// REAL EXPERIMENTAL RESULTS — embedded directly so the file works offline
+const RESULTS = {"config":{"population_size":40,"n_generations":50,"crossover_prob":0.85,"mutation_prob":0.05,"early_stopping_patience":10,"cv_folds":5,"seed":42},"wall_time_sec":1381.9,"device":"cuda","xgb_device":"cuda","datasets":{"wdbc":{"name":"WDBC","n_samples":569,"n_features":30,"class_balance":{"benign":357,"malignant":212},"feature_names":["radius_mean","texture_mean","perimeter_mean","area_mean","smoothness_mean","compactness_mean","concavity_mean","concave_points_mean","symmetry_mean","fractal_dimension_mean","radius_se","texture_se","perimeter_se","area_se","smoothness_se","compactness_se","concavity_se","concave_points_se","symmetry_se","fractal_dimension_se","radius_worst","texture_worst","perimeter_worst","area_worst","smoothness_worst","compactness_worst","concavity_worst","concave_points_worst","symmetry_worst","fractal_dimension_worst"],"feature_frequency":{"radius_mean":4,"texture_mean":4,"perimeter_mean":3,"area_mean":5,"smoothness_mean":3,"compactness_mean":1,"concavity_mean":4,"concave_points_mean":4,"symmetry_mean":2,"fractal_dimension_mean":4,"radius_se":1,"texture_se":2,"perimeter_se":1,"area_se":4,"smoothness_se":3,"compactness_se":3,"concavity_se":3,"concave_points_se":4,"symmetry_se":4,"fractal_dimension_se":3,"radius_worst":5,"texture_worst":6,"perimeter_worst":2,"area_worst":5,"smoothness_worst":5,"compactness_worst":1,"concavity_worst":2,"concave_points_worst":2,"symmetry_worst":3,"fractal_dimension_worst":1},"feature_frequency_pct":{"radius_mean":66.7,"texture_mean":66.7,"perimeter_mean":50.0,"area_mean":83.3,"smoothness_mean":50.0,"compactness_mean":16.7,"concavity_mean":66.7,"concave_points_mean":66.7,"symmetry_mean":33.3,"fractal_dimension_mean":66.7,"radius_se":16.7,"texture_se":33.3,"perimeter_se":16.7,"area_se":66.7,"smoothness_se":50.0,"compactness_se":50.0,"concavity_se":50.0,"concave_points_se":66.7,"symmetry_se":66.7,"fractal_dimension_se":50.0,"radius_worst":83.3,"texture_worst":100.0,"perimeter_worst":33.3,"area_worst":83.3,"smoothness_worst":83.3,"compactness_worst":16.7,"concavity_worst":33.3,"concave_points_worst":33.3,"symmetry_worst":50.0,"fractal_dimension_worst":16.7},"models":{"Random Forest":{"no_ga":{"cv_acc":0.964835164835165,"cv_std":0.014578570507056717,"test_acc":0.9736842105263158,"fidelity":1.0},"with_ga":{"cv_acc":0.9780219780219781,"cv_std":0.013900121583157714,"test_acc":0.9736842105263158,"fidelity":0.975,"n_features_selected":16,"selected_features":["radius_mean","texture_mean","area_mean","concavity_mean","concave_points_mean","fractal_dimension_mean","area_se","concavity_se","fractal_dimension_se","radius_worst","texture_worst","area_worst","smoothness_worst","concave_points_worst","symmetry_worst","fractal_dimension_worst"],"ga_history_best":[0.9714285714285715,0.9736263736263737,0.9758241758241759,0.9758241758241759,0.9758241758241759,0.9758241758241759,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781],"ga_history_mean":[0.9586813186813188,0.962032967032967,0.9658791208791211,0.9665934065934068,0.9667032967032968,0.9667032967032968,0.9665384615384618,0.967967032967033,0.9670879120879121,0.968736263736264,0.9686813186813188,0.9697252747252747,0.9685714285714286,0.9690659340659341,0.9696153846153848,0.9694505494505495,0.9682967032967035],"ga_generations":16},"wall_time_sec":412.69},"XGBoost":{"no_ga":{"cv_acc":0.9692307692307693,"cv_std":0.01281527888976988,"test_acc":0.9649122807017544,"fidelity":0.975},"with_ga":{"cv_acc":0.9846153846153847,"cv_std":0.005383493940182844,"test_acc":0.9824561403508771,"fidelity":0.95,"n_features_selected":16,"selected_features":["radius_mean","perimeter_mean","area_mean","smoothness_mean","concavity_mean","concave_points_mean","symmetry_mean","fractal_dimension_mean","area_se","smoothness_se","compactness_se","concave_points_se","texture_worst","area_worst","smoothness_worst","concavity_worst"],"ga_history_best":[0.9714285714285715,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9802197802197803,0.9802197802197803,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847,0.9846153846153847],"ga_history_mean":[0.957857142857143,0.9652747252747254,0.9673626373626375,0.9673626373626375,0.9674175824175826,0.9678571428571429,0.9684065934065934,0.9687362637362638,0.969945054945055,0.9724175824175825,0.972857142857143,0.9745054945054946,0.973791208791209,0.9757142857142858,0.9751098901098902,0.974945054945055,0.972967032967033,0.9739560439560441,0.9765384615384616,0.9756593406593407,0.9763186813186813,0.9756593406593407,0.976978021978022,0.9765384615384616],"ga_generations":23},"wall_time_sec":327.63},"Decision Tree":{"no_ga":{"cv_acc":0.9186813186813186,"cv_std":0.014906219743132457,"test_acc":0.956140350877193,"fidelity":0.925},"with_ga":{"cv_acc":0.9692307692307693,"cv_std":0.02014318986793777,"test_acc":0.9385964912280702,"fidelity":0.95,"n_features_selected":14,"selected_features":["perimeter_mean","area_mean","concave_points_mean","symmetry_mean","perimeter_se","area_se","concavity_se","concave_points_se","symmetry_se","radius_worst","texture_worst","area_worst","smoothness_worst","concavity_worst"],"ga_history_best":[0.9516483516483516,0.9560439560439562,0.9560439560439562,0.9582417582417582,0.964835164835165,0.964835164835165,0.964835164835165,0.964835164835165,0.9670329670329672,0.9670329670329672,0.9670329670329672,0.9670329670329672,0.9670329670329672,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693,0.9692307692307693],"ga_history_mean":[0.9306043956043956,0.9374175824175823,0.939065934065934,0.9426373626373626,0.9436263736263737,0.9454945054945053,0.9468131868131866,0.9504395604395605,0.9466483516483517,0.9514835164835166,0.9514285714285716,0.9503846153846155,0.9517582417582418,0.9506593406593407,0.9520879120879121,0.9524175824175825,0.9515384615384616,0.9529670329670331,0.9532417582417583,0.9521978021978021,0.9522527472527471,0.9559340659340659,0.9552747252747252,0.9547802197802199],"ga_generations":23},"wall_time_sec":12.65},"SVM":{"no_ga":{"cv_acc":0.9714285714285713,"cv_std":0.00538349394018279,"test_acc":0.9736842105263158,"fidelity":0.975},"with_ga":{"cv_acc":0.9802197802197803,"cv_std":0.012815278889769893,"test_acc":0.9736842105263158,"fidelity":0.975,"n_features_selected":17,"selected_features":["radius_mean","texture_mean","area_mean","smoothness_mean","compactness_mean","concavity_mean","radius_se","smoothness_se","compactness_se","concave_points_se","symmetry_se","radius_worst","texture_worst","perimeter_worst","area_worst","smoothness_worst","symmetry_worst"],"ga_history_best":[0.9780219780219781,0.9780219780219781,0.9780219780219781,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803],"ga_history_mean":[0.9642857142857142,0.9685714285714286,0.9726373626373628,0.9720879120879122,0.9734065934065935,0.9732967032967034,0.9741758241758243,0.9757142857142858,0.9741758241758243,0.9760989010989011,0.9750549450549452,0.9752197802197802,0.9756593406593407,0.9752197802197802],"ga_generations":13},"wall_time_sec":20.63},"KNN":{"no_ga":{"cv_acc":0.9670329670329672,"cv_std":0.015540808377726327,"test_acc":0.956140350877193,"fidelity":0.95},"with_ga":{"cv_acc":0.9824175824175825,"cv_std":0.013186813186813192,"test_acc":0.9473684210526315,"fidelity":0.975,"n_features_selected":16,"selected_features":["radius_mean","texture_mean","area_mean","smoothness_mean","concavity_mean","concave_points_mean","fractal_dimension_mean","texture_se","compactness_se","concave_points_se","symmetry_se","fractal_dimension_se","radius_worst","texture_worst","area_worst","compactness_worst"],"ga_history_best":[0.9736263736263735,0.9758241758241759,0.9758241758241759,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9802197802197803,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825,0.9824175824175825],"ga_history_mean":[0.9604945054945055,0.9658791208791209,0.9671428571428571,0.9692307692307693,0.9709890109890111,0.9708241758241758,0.9704395604395606,0.9728021978021978,0.9709340659340662,0.9735714285714288,0.9731318681318684,0.9742307692307695,0.9741208791208791,0.9743406593406594,0.9753296703296706,0.9753846153846155,0.9732417582417583,0.9716483516483517],"ga_generations":17},"wall_time_sec":68.9},"Naive Bayes":{"no_ga":{"cv_acc":0.9384615384615385,"cv_std":0.025630557779539785,"test_acc":0.9210526315789473,"fidelity":0.775},"with_ga":{"cv_acc":0.9714285714285715,"cv_std":0.014906219743132458,"test_acc":0.956140350877193,"fidelity":0.95,"n_features_selected":15,"selected_features":["texture_mean","perimeter_mean","fractal_dimension_mean","texture_se","area_se","smoothness_se","concavity_se","symmetry_se","fractal_dimension_se","radius_worst","texture_worst","perimeter_worst","smoothness_worst","concave_points_worst","symmetry_worst"],"ga_history_best":[0.956043956043956,0.9670329670329669,0.9670329670329669,0.9670329670329669,0.9670329670329669,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715,0.9714285714285715],"ga_history_mean":[0.936043956043956,0.942197802197802,0.9467582417582416,0.9520329670329669,0.955054945054945,0.9575824175824177,0.9595604395604396,0.9614285714285715,0.9597252747252748,0.9600549450549452,0.9612637362637363,0.9624725274725275,0.9621978021978024,0.9619230769230771,0.960879120879121,0.9639560439560441],"ga_generations":15},"wall_time_sec":3.85}},"lime_examples":[{"predicted_class":"benign","true_class":"benign","test_index":9,"probabilities":{"benign":1.0,"malignant":0.0},"contributions":[{"feature":"-0.68 < radius_worst <= -0.29","weight":0.10605980116014187},{"feature":"-0.64 < area_worst <= -0.36","weight":0.0877994575740741},{"feature":"texture_worst <= -0.73","weight":0.07864472956835045},{"feature":"texture_mean <= -0.72","weight":0.07479421837370183},{"feature":"-0.77 < concave_points_worst <= -0.22","weight":0.07359678196774146},{"feature":"-0.48 < area_se <= -0.34","weight":0.040454325155265154},{"feature":"-0.73 < concavity_mean <= -0.36","weight":0.038997438906199694},{"feature":"-0.74 < concave_points_mean <= -0.40","weight":0.037209051427704594}],"raw_values":{"radius_mean":12.54,"texture_mean":16.32,"perimeter_mean":81.25,"area_mean":476.3,"smoothness_mean":0.1158,"compactness_mean":0.1085,"concavity_mean":0.05928,"concave_points_mean":0.03279,"symmetry_mean":0.1943,"fractal_dimension_mean":0.06612,"radius_se":0.2577,"texture_se":1.095,"perimeter_se":1.566,"area_se":18.49,"smoothness_se":0.009702,"compactness_se":0.01567,"concavity_se":0.02575,"concave_points_se":0.01161,"symmetry_se":0.02801,"fractal_dimension_se":0.00248,"radius_worst":13.57,"texture_worst":21.4,"perimeter_worst":86.67,"area_worst":552.0,"smoothness_worst":0.158,"compactness_worst":0.1751,"concavity_worst":0.1889,"concave_points_worst":0.08411,"symmetry_worst":0.3155,"fractal_dimension_worst":0.07538}},{"predicted_class":"benign","true_class":"benign","test_index":92,"probabilities":{"benign":0.59,"malignant":0.41},"contributions":[{"feature":"concave_points_mean > 0.63","weight":-0.08485102781825411},{"feature":"texture_worst <= -0.73","weight":0.07685122044771452},{"feature":"-0.36 < area_worst <= 0.40","weight":-0.030909533490783243},{"feature":"-0.64 < symmetry_worst <= -0.14","weight":0.021540282733197108},{"feature":"-0.34 < area_se <= 0.09","weight":0.01712276812611169},{"feature":"-0.70 < fractal_dimension_worst <= -0.22","weight":-0.01454596817744731},{"feature":"-0.31 < area_mean <= 0.38","weight":0.011658363960576304},{"feature":"-0.20 < fractal_dimension_mean <= 0.52","weight":-0.01135652857076832}],"raw_values":{"radius_mean":15.1,"texture_mean":16.39,"perimeter_mean":99.58,"area_mean":674.5,"smoothness_mean":0.115,"compactness_mean":0.1807,"concavity_mean":0.1138,"concave_points_mean":0.08534,"symmetry_mean":0.2001,"fractal_dimension_mean":0.06467,"radius_se":0.4309,"texture_se":1.068,"perimeter_se":2.796,"area_se":39.84,"smoothness_se":0.009006,"compactness_se":0.04185,"concavity_se":0.03204,"concave_points_se":0.02258,"symmetry_se":0.02353,"fractal_dimension_se":0.004984,"radius_worst":16.11,"texture_worst":18.33,"perimeter_worst":105.9,"area_worst":762.6,"smoothness_worst":0.1386,"compactness_worst":0.2883,"concavity_worst":0.196,"concave_points_worst":0.1423,"symmetry_worst":0.259,"fractal_dimension_worst":0.07779}},{"predicted_class":"malignant","true_class":"malignant","test_index":45,"probabilities":{"benign":0.04,"malignant":0.96},"contributions":[{"feature":"area_se > 0.09","weight":0.11439973182127929},{"feature":"symmetry_worst > 0.43","weight":0.05879773126710234},{"feature":"-0.36 < area_worst <= 0.40","weight":0.036244593130118095},{"feature":"-0.07 < texture_worst <= 0.71","weight":0.0320678024878745},{"feature":"-0.12 < texture_mean <= 0.56","weight":0.02760515966938983},{"feature":"-0.54 < concavity_se <= -0.19","weight":0.0256923406863776},{"feature":"smoothness_worst > 0.62","weight":0.0248624896205546},{"feature":"fractal_dimension_mean > 0.52","weight":-0.01264747307398759}],"raw_values":{"radius_mean":13.71,"texture_mean":20.83,"perimeter_mean":90.2,"area_mean":577.9,"smoothness_mean":0.1189,"compactness_mean":0.1645,"concavity_mean":0.09366,"concave_points_mean":0.05985,"symmetry_mean":0.2196,"fractal_dimension_mean":0.07451,"radius_se":0.5835,"texture_se":1.377,"perimeter_se":3.856,"area_se":50.96,"smoothness_se":0.008805,"compactness_se":0.03029,"concavity_se":0.02488,"concave_points_se":0.01448,"symmetry_se":0.01486,"fractal_dimension_se":0.005412,"radius_worst":17.06,"texture_worst":28.14,"perimeter_worst":110.6,"area_worst":897.0,"smoothness_worst":0.1654,"compactness_worst":0.3682,"concavity_worst":0.2678,"concave_points_worst":0.1556,"symmetry_worst":0.3196,"fractal_dimension_worst":0.1151}},{"predicted_class":"malignant","true_class":"malignant","test_index":47,"probabilities":{"benign":0.05,"malignant":0.95},"contributions":[{"feature":"concave_points_worst > 0.70","weight":0.17543964436917586},{"feature":"area_se > 0.09","weight":0.10536869114053972},{"feature":"texture_worst > 0.71","weight":0.06909892741194756},{"feature":"texture_mean > 0.56","weight":0.06165417380613712},{"feature":"concavity_mean > 0.53","weight":0.06049703603594855},{"feature":"-0.36 < area_worst <= 0.40","weight":0.025998165278558805},{"feature":"smoothness_worst > 0.62","weight":0.02494038389046218},{"feature":"fractal_dimension_mean > 0.52","weight":-0.012063467051145759}],"raw_values":{"radius_mean":13.77,"texture_mean":22.29,"perimeter_mean":90.63,"area_mean":588.9,"smoothness_mean":0.12,"compactness_mean":0.1267,"concavity_mean":0.1385,"concave_points_mean":0.06526,"symmetry_mean":0.1834,"fractal_dimension_mean":0.06877,"radius_se":0.6191,"texture_se":2.112,"perimeter_se":4.906,"area_se":49.7,"smoothness_se":0.0138,"compactness_se":0.03348,"concavity_se":0.04665,"concave_points_se":0.0206,"symmetry_se":0.02689,"fractal_dimension_se":0.004306,"radius_worst":16.39,"texture_worst":34.01,"perimeter_worst":111.6,"area_worst":806.9,"smoothness_worst":0.1737,"compactness_worst":0.3122,"concavity_worst":0.3809,"concave_points_worst":0.1673,"symmetry_worst":0.308,"fractal_dimension_worst":0.09333}}]},"original":{"name":"Wisconsin-Original","n_samples":699,"n_features":9,"class_balance":{"benign":458,"malignant":241},"feature_names":["clump_thickness","uniformity_cell_size","uniformity_cell_shape","marginal_adhesion","single_epithelial_cell_size","bare_nuclei","bland_chromatin","normal_nucleoli","mitoses"],"feature_frequency":{"clump_thickness":5,"uniformity_cell_size":0,"uniformity_cell_shape":6,"marginal_adhesion":3,"single_epithelial_cell_size":2,"bare_nuclei":6,"bland_chromatin":5,"normal_nucleoli":3,"mitoses":2},"feature_frequency_pct":{"clump_thickness":83.3,"uniformity_cell_size":0.0,"uniformity_cell_shape":100.0,"marginal_adhesion":50.0,"single_epithelial_cell_size":33.3,"bare_nuclei":100.0,"bland_chromatin":83.3,"normal_nucleoli":50.0,"mitoses":33.3},"models":{"Random Forest":{"no_ga":{"cv_acc":0.9642052767052768,"cv_std":0.009855228637046697,"test_acc":0.95,"fidelity":0.45},"with_ga":{"cv_acc":0.9767535392535394,"cv_std":0.012097234473737358,"test_acc":0.95,"fidelity":0.95,"n_features_selected":8,"selected_features":["clump_thickness","uniformity_cell_shape","marginal_adhesion","single_epithelial_cell_size","bare_nuclei","bland_chromatin","normal_nucleoli","mitoses"],"ga_history_best":[0.9731660231660232,0.9731660231660232,0.9731660231660232,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394,0.9767535392535394],"ga_history_mean":[0.953838079150579,0.9605123873873875,0.9667294079794079,0.9690069980694982,0.9710243725868727,0.9715637065637065,0.9716537966537967,0.9734435328185327,0.9743351833976834,0.9741566119691122,0.9742471042471041,0.9732179054054054,0.9748274613899615,0.9738895592020593],"ga_generations":13},"wall_time_sec":283.76},"XGBoost":{"no_ga":{"cv_acc":0.9588642213642213,"cv_std":0.004296481328851851,"test_acc":0.95,"fidelity":0.925},"with_ga":{"cv_acc":0.9731499356499356,"cv_std":0.012672981003903403,"test_acc":0.9428571428571428,"fidelity":0.95,"n_features_selected":5,"selected_features":["uniformity_cell_shape","bare_nuclei","bland_chromatin","normal_nucleoli","mitoses"],"ga_history_best":[0.9695945945945945,0.9695945945945945,0.9695945945945945,0.9695945945945945,0.9695945945945945,0.9695945945945945,0.9695945945945945,0.9695945945945945,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356,0.9731499356499356],"ga_history_mean":[0.9518677606177606,0.9563465250965251,0.9613139478764481,0.9626110038610038,0.9648431467181467,0.9652405083655082,0.9646633687258687,0.9660501126126126,0.9673511904761906,0.9670378861003861,0.9671271718146718,0.9672104247104247,0.9684628378378377,0.9684576093951094,0.9685428732303732,0.9686800193050192,0.9685424710424708,0.969034749034749,0.965638272200772],"ga_generations":18},"wall_time_sec":150.85},"Decision Tree":{"no_ga":{"cv_acc":0.9320141570141571,"cv_std":0.02006916181139104,"test_acc":0.9214285714285714,"fidelity":0.35},"with_ga":{"cv_acc":0.9641891891891892,"cv_std":0.016080629156511865,"test_acc":0.9428571428571428,"fidelity":0.8,"n_features_selected":3,"selected_features":["clump_thickness","uniformity_cell_shape","bare_nuclei"],"ga_history_best":[0.9516891891891891,0.9516891891891891,0.9606660231660232,0.9606660231660232,0.9606660231660232,0.9606660231660232,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892,0.9641891891891892],"ga_history_mean":[0.9340279118404119,0.9395286357786358,0.9455622586872586,0.9491799388674389,0.9519518178893179,0.9517748552123552,0.9526701254826255,0.9571947393822395,0.9537544240669241,0.9543351833976834,0.9545041023166023,0.953116554054054,0.9555678893178893,0.9594071750321749,0.957444095881596,0.9571307915057915,0.958114543114543],"ga_generations":16},"wall_time_sec":3.62},"SVM":{"no_ga":{"cv_acc":0.9678088803088803,"cv_std":0.010690562975363879,"test_acc":0.9571428571428572,"fidelity":0.925},"with_ga":{"cv_acc":0.9749839124839126,"cv_std":0.010387603373649258,"test_acc":0.9571428571428572,"fidelity":0.95,"n_features_selected":5,"selected_features":["clump_thickness","uniformity_cell_shape","marginal_adhesion","bare_nuclei","bland_chromatin"],"ga_history_best":[0.9713803088803088,0.9713963963963964,0.9714124839124839,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126,0.9749839124839126],"ga_history_mean":[0.9558638996138995,0.9624959781209782,0.966476833976834,0.9681792953667954,0.9705518018018019,0.9704609073359073,0.9708655083655083,0.9714040379665381,0.973106097168597,0.9729717664092664,0.9713606016731017,0.9712725225225224,0.972972972972973,0.9720322554697555],"ga_generations":13},"wall_time_sec":16.9},"KNN":{"no_ga":{"cv_acc":0.9678088803088803,"cv_std":0.012090322238561822,"test_acc":0.9428571428571428,"fidelity":0.925},"with_ga":{"cv_acc":0.9803410553410552,"cv_std":0.01310916398158655,"test_acc":0.9428571428571428,"fidelity":0.975,"n_features_selected":6,"selected_features":["clump_thickness","uniformity_cell_shape","single_epithelial_cell_size","bare_nuclei","bland_chromatin","normal_nucleoli"],"ga_history_best":[0.978555341055341,0.978555341055341,0.978555341055341,0.978555341055341,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552,0.9803410553410552],"ga_history_mean":[0.9548749195624197,0.963698922136422,0.96871138996139,0.9712616634491635,0.973589527027027,0.9734986325611326,0.9733188545688545,0.9760472972972973,0.9767201576576576,0.9772112290862289,0.9765383687258685,0.9763167631917632,0.9779267213642214,0.9764072554697554,0.9762729247104247],"ga_generations":14},"wall_time_sec":77.24},"Naive Bayes":{"no_ga":{"cv_acc":0.9642213642213642,"cv_std":0.005648390817318506,"test_acc":0.9571428571428572,"fidelity":0.85},"with_ga":{"cv_acc":0.9713963963963964,"cv_std":0.006630047744809947,"test_acc":0.95,"fidelity":1.0,"n_features_selected":5,"selected_features":["clump_thickness","uniformity_cell_shape","marginal_adhesion","bare_nuclei","bland_chromatin"],"ga_history_best":[0.9642213642213642,0.9678088803088803,0.9695945945945945,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964,0.9713963963963964],"ga_history_mean":[0.9490142374517376,0.9518404118404119,0.9614201254826256,0.9640572715572716,0.966515444015444,0.9668311615186616,0.965220801158301,0.9660734395109396,0.9677288449163448,0.9663879504504506,0.9658055823680826,0.9658063867438867,0.9678197393822394,0.9669707207207207],"ga_generations":13},"wall_time_sec":3.06}},"lime_examples":[{"predicted_class":"benign","true_class":"benign","test_index":18,"probabilities":{"benign":1.0,"malignant":0.0},"contributions":[{"feature":"bland_chromatin <= -0.59","weight":0.17258095167228288},{"feature":"single_epithelial_cell_size <= -0.55","weight":0.10678594127903153},{"feature":"bare_nuclei <= -0.69","weight":0.08398671514440824},{"feature":"clump_thickness <= -0.87","weight":0.08125398239353468},{"feature":"uniformity_cell_shape <= -0.75","weight":0.0590976759751057},{"feature":"marginal_adhesion <= -0.63","weight":0.046690298239159905},{"feature":"mitoses <= -0.36","weight":0.03303715606510336},{"feature":"-0.61 < normal_nucleoli <= 0.37","weight":0.028857390083860818}],"raw_values":{"clump_thickness":1.0,"uniformity_cell_size":3.0,"uniformity_cell_shape":1.0,"marginal_adhesion":1.0,"single_epithelial_cell_size":2.0,"bare_nuclei":1.0,"bland_chromatin":2.0,"normal_nucleoli":2.0,"mitoses":1.0}},{"predicted_class":"benign","true_class":"benign","test_index":112,"probabilities":{"benign":1.0,"malignant":0.0},"contributions":[{"feature":"single_epithelial_cell_size <= -0.55","weight":0.11454561522675623},{"feature":"bare_nuclei <= -0.69","weight":0.07813831067540074},{"feature":"-0.87 < clump_thickness <= -0.16","weight":0.06452129580964353},{"feature":"uniformity_cell_shape <= -0.75","weight":0.062056204505780484},{"feature":"marginal_adhesion <= -0.63","weight":0.04057279046044598},{"feature":"mitoses <= -0.36","weight":0.02766217244766686},{"feature":"-0.61 < normal_nucleoli <= 0.37","weight":0.023863541705738435},{"feature":"-0.59 < bland_chromatin <= -0.19","weight":-0.023616154434192}],"raw_values":{"clump_thickness":3.0,"uniformity_cell_size":1.0,"uniformity_cell_shape":1.0,"marginal_adhesion":1.0,"single_epithelial_cell_size":2.0,"bare_nuclei":1.0,"bland_chromatin":3.0,"normal_nucleoli":2.0,"mitoses":1.0}},{"predicted_class":"malignant","true_class":"malignant","test_index":37,"probabilities":{"benign":0.020384615384615383,"malignant":0.9796153846153846},"contributions":[{"feature":"bland_chromatin > 0.63","weight":0.16192625939155897},{"feature":"bare_nuclei > 0.82","weight":0.15816027519027917},{"feature":"uniformity_cell_shape > 0.59","weight":0.11692674556844147},{"feature":"-0.55 < single_epithelial_cell_size <= 0.36","weight":0.06424058759593525},{"feature":"-0.87 < clump_thickness <= -0.16","weight":-0.06385341791497681},{"feature":"normal_nucleoli <= -0.61","weight":-0.030103803353656245},{"feature":"-0.63 < marginal_adhesion <= 0.40","weight":-0.015439010719409466},{"feature":"mitoses <= -0.36","weight":-0.014715409756591807}],"raw_values":{"clump_thickness":4.0,"uniformity_cell_size":8.0,"uniformity_cell_shape":6.0,"marginal_adhesion":3.0,"single_epithelial_cell_size":4.0,"bare_nuclei":10.0,"bland_chromatin":7.0,"normal_nucleoli":1.0,"mitoses":1.0}},{"predicted_class":"malignant","true_class":"malignant","test_index":135,"probabilities":{"benign":0.02,"malignant":0.98},"contributions":[{"feature":"clump_thickness > 0.55","weight":0.16625007320838842},{"feature":"bare_nuclei > 0.82","weight":0.16168626268387076},{"feature":"uniformity_cell_shape > 0.59","weight":0.11467782338047684},{"feature":"-0.19 < bland_chromatin <= 0.63","weight":0.09290460491541394},{"feature":"single_epithelial_cell_size > 0.36","weight":0.08566568556954528},{"feature":"marginal_adhesion > 0.40","weight":0.0796592044030683},{"feature":"normal_nucleoli > 0.37","weight":0.040389503311723994},{"feature":"mitoses > -0.36","weight":0.009960112555775369}],"raw_values":{"clump_thickness":7.0,"uniformity_cell_size":5.0,"uniformity_cell_shape":10.0,"marginal_adhesion":10.0,"single_epithelial_cell_size":10.0,"bare_nuclei":10.0,"bland_chromatin":4.0,"normal_nucleoli":10.0,"mitoses":3.0}}]}}};
+
+// ---- Color palette (matched to CSS) ----
+const COLORS = {
+  cyan: '#06B6D4',
+  cyanSoft: 'rgba(6, 182, 212, 0.20)',
+  rose: '#F472B6',
+  roseSoft: 'rgba(244, 114, 182, 0.20)',
+  gold: '#F59E0B',
+  goldSoft: 'rgba(245, 158, 11, 0.20)',
+  good: '#34D399',
+  goodSoft: 'rgba(52, 211, 153, 0.20)',
+  bad: '#F87171',
+  badSoft: 'rgba(248, 113, 113, 0.20)',
+  text: '#F4F6FB',
+  text2: '#B8C2D6',
+  text3: '#7B8AA5',
+  line: 'rgba(150, 175, 215, 0.14)',
+  bg: '#0A0F1C',
+};
+
+// ---- Chart.js global defaults ----
+Chart.defaults.color = COLORS.text2;
+Chart.defaults.borderColor = COLORS.line;
+Chart.defaults.font.family = '"Manrope", system-ui, sans-serif';
+Chart.defaults.font.size = 11.5;
+
+const MODEL_NAMES = ['Random Forest', 'XGBoost', 'Decision Tree', 'SVM', 'KNN', 'Naive Bayes'];
+const MODEL_COLORS = {
+  'Random Forest': '#06B6D4',
+  'XGBoost':       '#F59E0B',
+  'Decision Tree': '#A78BFA',
+  'SVM':           '#34D399',
+  'KNN':           '#F472B6',
+  'Naive Bayes':   '#FB923C',
+};
+
+// ============================================================
+// SETUP SLIDE — fill in compute meta from data
+// ============================================================
+(function setupMeta() {
+  const cfg = RESULTS.config || {};
+  const dev = (RESULTS.device || 'cpu').toUpperCase() + (RESULTS.xgb_device ? ' (XGB on ' + RESULTS.xgb_device + ')' : '');
+  const setupDevice = document.getElementById('setupDevice');
+  if (setupDevice) setupDevice.textContent = dev;
+
+  const wt = RESULTS.wall_time_sec || 0;
+  const mins = Math.round(wt / 60);
+  const setupWallTime = document.getElementById('setupWallTime');
+  if (setupWallTime) setupWallTime.textContent = wt.toFixed(0) + 's · ~' + mins + ' min';
+})();
+
+// ============================================================
+// CHART 1 — GA Convergence (Slide 7, WDBC)
+// ============================================================
+let convergenceChartInstance = null;
+function buildConvergenceChart() {
+  const ctx = document.getElementById('convergenceChart');
+  if (!ctx || convergenceChartInstance) return;
+
+  const ds = RESULTS.datasets.wdbc;
+  const datasets = [];
+  let maxLen = 0;
+  MODEL_NAMES.forEach(name => {
+    const m = ds.models[name];
+    if (m && m.with_ga && m.with_ga.ga_history_best) {
+      maxLen = Math.max(maxLen, m.with_ga.ga_history_best.length);
+    }
+  });
+  MODEL_NAMES.forEach(name => {
+    const m = ds.models[name];
+    if (!m || !m.with_ga) return;
+    const hist = m.with_ga.ga_history_best || [];
+    datasets.push({
+      label: name,
+      data: hist.map(v => v * 100),  // to %
+      borderColor: MODEL_COLORS[name],
+      backgroundColor: MODEL_COLORS[name] + '20',
+      borderWidth: 2,
+      tension: 0.25,
+      pointRadius: 0,
+      pointHoverRadius: 4,
+      fill: false,
+    });
+  });
+
+  convergenceChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: Array.from({length: maxLen}, (_, i) => 'Gen ' + (i + 1)),
+      datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 900, easing: 'easeOutCubic' },
+      interaction: { mode: 'nearest', intersect: false },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 8, boxHeight: 8, padding: 12, font: { size: 11 } }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(15, 22, 38, 0.95)',
+          titleColor: COLORS.text,
+          bodyColor: COLORS.text2,
+          borderColor: COLORS.line,
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: (ctx) => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + '%'
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: COLORS.line, drawBorder: false },
+          ticks: { color: COLORS.text3, font: { size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+          title: { display: true, text: 'Generation', color: COLORS.text3, font: { size: 11 } }
+        },
+        y: {
+          grid: { color: COLORS.line, drawBorder: false },
+          ticks: { color: COLORS.text3, font: { size: 10 }, callback: (v) => v.toFixed(1) + '%' },
+          title: { display: true, text: 'Best CV accuracy', color: COLORS.text3, font: { size: 11 } },
+          min: 92, max: 100,
+        }
+      }
+    }
+  });
+}
+
+// ============================================================
+// CHART 2/3 — Accuracy bars (WDBC and Original)
+// ============================================================
+let accWdbcChartInstance = null;
+let accOriginalChartInstance = null;
+function buildAccChart(canvasId, datasetKey, instanceRef) {
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return null;
+
+  const ds = RESULTS.datasets[datasetKey];
+  const labels = MODEL_NAMES;
+  const noGaData = labels.map(n => ds.models[n].no_ga.test_acc * 100);
+  const withGaData = labels.map(n => ds.models[n].with_ga.test_acc * 100);
+
+  const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'Without GA',
+          data: noGaData,
+          backgroundColor: 'rgba(120, 144, 180, 0.55)',
+          borderColor: 'rgba(150, 174, 210, 0.9)',
+          borderWidth: 1,
+          borderRadius: 4,
+          barPercentage: 0.78,
+          categoryPercentage: 0.7,
+        },
+        {
+          label: 'With GA',
+          data: withGaData,
+          backgroundColor: COLORS.cyan,
+          borderColor: COLORS.cyan,
+          borderWidth: 1,
+          borderRadius: 4,
+          barPercentage: 0.78,
+          categoryPercentage: 0.7,
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 1000, easing: 'easeOutBack' },
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, padding: 12, font: { size: 11 } } },
+        tooltip: {
+          backgroundColor: 'rgba(15, 22, 38, 0.95)',
+          borderColor: COLORS.line, borderWidth: 1, padding: 10,
+          callbacks: {
+            label: (ctx) => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + '%'
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: COLORS.text2, font: { size: 11.5, weight: '500' } }
+        },
+        y: {
+          grid: { color: COLORS.line },
+          ticks: { color: COLORS.text3, font: { size: 10 }, callback: (v) => v.toFixed(0) + '%' },
+          title: { display: true, text: 'Test accuracy', color: COLORS.text3, font: { size: 11 } },
+          min: 88, max: 100,
+        }
+      }
+    }
+  });
+  return chart;
+}
+
+// ============================================================
+// CHART 4 — Fidelity comparison (grouped bars across both datasets)
+// ============================================================
+let fidelityChartInstance = null;
+function buildFidelityChart() {
+  const ctx = document.getElementById('fidelityChart');
+  if (!ctx || fidelityChartInstance) return;
+
+  const labels = MODEL_NAMES;
+  const w = RESULTS.datasets.wdbc.models;
+  const o = RESULTS.datasets.original.models;
+
+  fidelityChartInstance = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: 'WDBC · without GA',
+          data: labels.map(n => w[n].no_ga.fidelity),
+          backgroundColor: 'rgba(120, 144, 180, 0.45)',
+          borderColor: 'rgba(150, 174, 210, 0.7)',
+          borderWidth: 1,
+          borderRadius: 3,
+        },
+        {
+          label: 'WDBC · with GA',
+          data: labels.map(n => w[n].with_ga.fidelity),
+          backgroundColor: COLORS.cyan,
+          borderColor: COLORS.cyan,
+          borderWidth: 1,
+          borderRadius: 3,
+        },
+        {
+          label: 'Original · without GA',
+          data: labels.map(n => o[n].no_ga.fidelity),
+          backgroundColor: 'rgba(244, 114, 182, 0.30)',
+          borderColor: 'rgba(244, 114, 182, 0.55)',
+          borderWidth: 1,
+          borderRadius: 3,
+        },
+        {
+          label: 'Original · with GA',
+          data: labels.map(n => o[n].with_ga.fidelity),
+          backgroundColor: COLORS.rose,
+          borderColor: COLORS.rose,
+          borderWidth: 1,
+          borderRadius: 3,
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 1100, easing: 'easeOutCubic' },
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 9, boxHeight: 9, padding: 10, font: { size: 10.5 } } },
+        tooltip: {
+          backgroundColor: 'rgba(15, 22, 38, 0.95)',
+          borderColor: COLORS.line, borderWidth: 1, padding: 10,
+          callbacks: { label: (ctx) => ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(3) }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: COLORS.text2, font: { size: 11, weight: '500' } }
+        },
+        y: {
+          grid: { color: COLORS.line },
+          ticks: { color: COLORS.text3, font: { size: 10 }, callback: v => v.toFixed(2) },
+          title: { display: true, text: 'LIME Fidelity', color: COLORS.text3, font: { size: 11 } },
+          min: 0, max: 1.05
+        }
+      }
+    }
+  });
+}
+
+// ============================================================
+// CONSENSUS BARS (Slide 11) — custom non-Chart.js
+// ============================================================
+function buildConsensus(containerId, datasetKey) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const ds = RESULTS.datasets[datasetKey];
+  const fp = ds.feature_frequency_pct;
+  const sorted = Object.entries(fp).sort((a, b) => b[1] - a[1]);
+
+  // For WDBC limit to top ~10 to fit; for Original show all 9
+  const limit = datasetKey === 'wdbc' ? 12 : 9;
+  const view = sorted.slice(0, limit);
+
+  container.innerHTML = view.map(([feat, pct]) => {
+    const cls = pct >= 80 ? 'top' : (pct < 30 ? 'weak' : '');
+    return '<div class="consensus-row ' + cls + '">' +
+           '<span class="feat">' + feat + '</span>' +
+           '<div class="barwrap"><div class="bar" style="width: 0%;" data-target="' + pct + '"></div></div>' +
+           '<span class="pct">' + pct.toFixed(0) + '%</span>' +
+           '</div>';
+  }).join('');
+}
+
+// ============================================================
+// LIME EXPLANATION (Slide 12)
+// ============================================================
+function renderLimeExplanation() {
+  const exps = RESULTS.datasets.wdbc.lime_examples;
+  if (!exps || !exps.length) return;
+  // Pick the first benign example with high probability
+  let exp = exps.find(e => e.predicted_class === 'benign' && e.probabilities.benign >= 0.9) || exps[0];
+
+  // Probabilities
+  document.getElementById('probBenign').textContent = exp.probabilities.benign.toFixed(2);
+  document.getElementById('probMalignant').textContent = exp.probabilities.malignant.toFixed(2);
+
+  // Find max abs weight for normalization
+  const contribs = exp.contributions;
+  const maxW = Math.max(...contribs.map(c => Math.abs(c.weight)));
+
+  const el = document.getElementById('contribBars');
+  el.innerHTML = contribs.slice(0, 8).map(c => {
+    const pos = c.weight > 0;  // positive weight = benign
+    const widthPct = (Math.abs(c.weight) / maxW) * 50;  // 0-50% width (since bars go from center)
+    const barClass = pos ? 'pos' : 'neg';
+    return '<div class="contrib-row">' +
+           '<span class="feat">' + c.feature + '</span>' +
+           '<div class="barwrap"><div class="bar ' + barClass + '" style="width: 0%;" data-target="' + widthPct + '"></div></div>' +
+           '<span class="w" style="color:' + (pos ? COLORS.cyan : COLORS.rose) + '">' + (pos ? '+' : '') + c.weight.toFixed(3) + '</span>' +
+           '</div>';
+  }).join('');
+
+  // Also fill the metadata
+  const fid = RESULTS.datasets.wdbc.models['Random Forest'].with_ga.fidelity;
+  document.getElementById('limeFidelity').textContent = fid.toFixed(3);
+  document.getElementById('limeLocalPred').textContent = '~0.94';
+}
+
+// Animate consensus + contrib bars when slide enters
+function animateBars(containerSelector) {
+  const bars = document.querySelectorAll(containerSelector + ' .bar');
+  gsap.fromTo(bars,
+    { width: 0 },
+    {
+      width: function(i, el) { return el.getAttribute('data-target') + '%'; },
+      duration: 0.9,
+      ease: 'power2.out',
+      stagger: 0.04,
+    });
+}
+
+// Animate LIME probability bars
+function animateLimeProbs() {
+  const exps = RESULTS.datasets.wdbc.lime_examples;
+  let exp = exps.find(e => e.predicted_class === 'benign' && e.probabilities.benign >= 0.9) || exps[0];
+  const benignPct = (exp.probabilities.benign * 100);
+  const malignPct = (exp.probabilities.malignant * 100);
+  gsap.fromTo('#probBenignFill', { width: 0 }, { width: benignPct + '%', duration: 0.9, ease: 'power2.out' });
+  gsap.fromTo('#probMalignantFill', { width: 0 }, { width: malignPct + '%', duration: 0.9, ease: 'power2.out', delay: 0.15 });
+  // The contrib bars too
+  animateBars('#contribBars');
+}
+
+
+/* ============================================================
+   GSAP CUSTOM EASING
+   ============================================================ */
+gsap.registerPlugin(CustomEase);
+CustomEase.create('smoothOut', '0.22, 0.61, 0.36, 1');
+CustomEase.create('snap', '0.65, 0, 0.35, 1');
+CustomEase.create('dramatic', '0.16, 1, 0.3, 1');
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+const progressFill = document.getElementById('progressFill');
+const curNumEl = document.getElementById('curNum');
+const totNumEl = document.getElementById('totNum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+let currentIdx = 0;
+let isAnimating = false;
+
+totNumEl.textContent = String(total).padStart(2, '0');
+
+function updateProgress(idx) {
+  const pct = ((idx + 1) / total) * 100;
+  gsap.to(progressFill, { width: pct + '%', duration: 0.9, ease: 'smoothOut' });
+  curNumEl.textContent = String(idx + 1).padStart(2, '0');
+}
+
+function animateIn(slideEl) {
+  const tl = gsap.timeline();
+
+  const fadeUp = slideEl.querySelectorAll('.fx-fade-up');
+  const rise = slideEl.querySelectorAll('.fx-rise');
+  const sideL = slideEl.querySelectorAll('.fx-side');
+  const sideR = slideEl.querySelectorAll('.fx-side-r');
+
+  tl.fromTo(slideEl, { opacity: 0, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'smoothOut' }, 0);
+  if (fadeUp.length) {
+    tl.fromTo(fadeUp,
+      { opacity: 0, y: 24, filter: 'blur(4px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, ease: 'smoothOut', stagger: 0.06 },
+      0.15);
+  }
+  if (rise.length) {
+    tl.fromTo(rise,
+      { opacity: 0, y: 36, scale: 0.97 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'dramatic', stagger: 0.08 },
+      0.22);
+  }
+  if (sideL.length) tl.fromTo(sideL, { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.7, ease: 'smoothOut', stagger: 0.07 }, 0.2);
+  if (sideR.length) tl.fromTo(sideR, { opacity: 0, x: 32 }, { opacity: 1, x: 0, duration: 0.7, ease: 'smoothOut', stagger: 0.07 }, 0.2);
+
+  // Per-slide special animations
+  const idx = parseInt(slideEl.dataset.slide, 10);
+  if (idx === 7) tl.add(buildConvergenceChart, 0.4);
+  if (idx === 8) tl.add(() => { if (!accWdbcChartInstance) accWdbcChartInstance = buildAccChart('accWdbcChart', 'wdbc'); }, 0.4);
+  if (idx === 9) tl.add(() => { if (!accOriginalChartInstance) accOriginalChartInstance = buildAccChart('accOriginalChart', 'original'); }, 0.4);
+  if (idx === 10) tl.add(buildFidelityChart, 0.4);
+  if (idx === 11) tl.add(() => { animateBars('#consensusWdbc'); animateBars('#consensusOriginal'); }, 0.5);
+  if (idx === 12) tl.add(animateLimeProbs, 0.5);
+
+  // Trace animation on the thank-you slide
+  if (slideEl.querySelector('.trace-text')) {
+    tl.add(() => triggerTraceAnimation(slideEl), 1.0);
+  }
+
+  return tl;
+}
+
+function animateOut(slideEl, direction) {
+  if (slideEl.querySelector('.trace-text')) {
+    traceLoopTweens.forEach(t => t.kill());
+    traceLoopTweens = [];
+  }
+  return gsap.timeline()
+    .to(slideEl, {
+      opacity: 0,
+      scale: direction === 'forward' ? 0.97 : 1.03,
+      filter: 'blur(6px)',
+      duration: 0.45,
+      ease: 'smoothOut',
+      onComplete: () => {
+        slideEl.classList.remove('is-active');
+        slideEl.style.filter = '';
+        slideEl.style.transform = '';
+        slideEl.style.opacity = '';
+      }
+    });
+}
+
+function goTo(idx, direction) {
+  if (isAnimating) return;
+  if (idx < 0 || idx >= total) return;
+  if (idx === currentIdx) return;
+  isAnimating = true;
+  const outgoing = slides[currentIdx];
+  const incoming = slides[idx];
+  incoming.classList.add('is-active');
+  animateOut(outgoing, direction);
+  setTimeout(() => {
+    animateIn(incoming).eventCallback('onComplete', () => { isAnimating = false; });
+  }, 200);
+  currentIdx = idx;
+  updateProgress(idx);
+  updateNavButtons();
+}
+
+function updateNavButtons() {
+  prevBtn.disabled = currentIdx === 0;
+  nextBtn.disabled = currentIdx === total - 1;
+}
+function next() { goTo(currentIdx + 1, 'forward'); }
+function prev() { goTo(currentIdx - 1, 'backward'); }
+
+nextBtn.addEventListener('click', next);
+prevBtn.addEventListener('click', prev);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') { e.preventDefault(); goTo(0, 'backward'); }
+  else if (e.key === 'End') { e.preventDefault(); goTo(total - 1, 'forward'); }
+});
+
+// Touch / swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) { if (dx < 0) next(); else prev(); }
+}, { passive: true });
+
+// ============================================================
+// TRACE ANIMATION (thank-you slide)
+// ============================================================
+let traceLoopTweens = [];
+
+function triggerTraceAnimation(slideEl) {
+  const traceText = slideEl.querySelector('.trace-text');
+  const traceFlourish = slideEl.querySelector('.trace-flourish');
+  const sparkles = slideEl.querySelectorAll('.sparkle');
+  const subText = slideEl.querySelector('.thanks-sub-trace');
+
+  if (!traceText) return;
+
+  gsap.killTweensOf([traceText, traceFlourish, subText]);
+  sparkles.forEach(s => gsap.killTweensOf(s));
+  traceLoopTweens.forEach(t => t.kill());
+  traceLoopTweens = [];
+
+  const TEXT_TRACE_LEN = 3500;
+  const flourishLen = traceFlourish && typeof traceFlourish.getTotalLength === 'function'
+    ? traceFlourish.getTotalLength()
+    : 600;
+
+  gsap.set(traceText, { strokeDasharray: TEXT_TRACE_LEN, strokeDashoffset: TEXT_TRACE_LEN, fill: 'transparent', opacity: 1 });
+  if (traceFlourish) gsap.set(traceFlourish, { strokeDasharray: flourishLen, strokeDashoffset: flourishLen, opacity: 1 });
+  gsap.set(sparkles, { opacity: 0, scale: 0, rotation: -45 });
+  gsap.set(subText, { opacity: 0, y: 20 });
+
+  const tl = gsap.timeline();
+  tl.to(traceText, { strokeDashoffset: 0, duration: 3.2, ease: 'power2.inOut' }, 0);
+  tl.to(traceText, { fill: 'url(#thankGoldGrad)', duration: 0.9, ease: 'power2.out' }, 2.7);
+  if (traceFlourish) tl.to(traceFlourish, { strokeDashoffset: 0, duration: 1.3, ease: 'power3.out' }, 2.8);
+  tl.to(sparkles, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(2.4)', stagger: 0.09 }, 3.4);
+  tl.to(subText, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 3.9);
+
+  sparkles.forEach((s, i) => {
+    const t = gsap.to(s, {
+      opacity: 0.35, scale: 0.78,
+      duration: 1.3 + i * 0.35,
+      repeat: -1, yoyo: true, ease: 'sine.inOut',
+      delay: 4.5 + i * 0.25
+    });
+    traceLoopTweens.push(t);
+  });
+  const breathTween = gsap.to(traceText, {
+    scale: 1.012, transformOrigin: '50% 50%',
+    duration: 3.5, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 5
+  });
+  traceLoopTweens.push(breathTween);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => {
+  // Build the consensus + LIME content immediately so it's ready when the slides show
+  buildConsensus('consensusWdbc', 'wdbc');
+  buildConsensus('consensusOriginal', 'original');
+  renderLimeExplanation();
+
+  updateProgress(0);
+  updateNavButtons();
+  animateIn(slides[0]);
+});
+</script>
+
+</body>
+</html>

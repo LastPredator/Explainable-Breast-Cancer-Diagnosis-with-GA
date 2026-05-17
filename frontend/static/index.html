@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BC-XAI · Explainable Breast Cancer Diagnosis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ============================ TOP NAV ============================ -->
+<nav class="topbar" id="topbar">
+  <div class="topbar-left">
+    <span class="brand-mark">BC<span class="brand-mark-dot">·</span>XAI</span>
+    <span class="brand-meta">Reproduction · Ansari et al. 2026</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#datasets">Datasets</a>
+    <a href="#performance">Performance</a>
+    <a href="#ga">Genetic Alg.</a>
+    <a href="#lime">LIME</a>
+    <a href="#demo">Live Demo</a>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span>Volume 19 · Article 11 · 2026 · reproduction study</span>
+    </div>
+
+    <h1 class="hero-title">
+      Explaining <span class="hero-em">why</span><br>
+      a model says <span class="hero-mal">malignant</span>.
+    </h1>
+
+    <p class="hero-deck">
+      A working reproduction of a paper that pairs a Genetic Algorithm
+      for feature selection with LIME for local interpretability —
+      across six classifiers on two Wisconsin breast-cancer datasets.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="stat-best-acc">—</div>
+        <div class="stat-label">peak test accuracy<br>after GA selection</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-ga-lift">—</div>
+        <div class="stat-label">average lift from<br>GA across all 6 models</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-features">—</div>
+        <div class="stat-label">features dropped<br>by GA on WDBC</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-margin">
+    <div class="margin-note">
+      <span class="margin-marker">§</span>
+      The paper claims that GA-selected feature subsets lift LIME fidelity,
+      not just classifier accuracy. This dashboard reproduces both halves
+      of that claim.
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DATASETS ============================ -->
+<section class="section" id="datasets">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <h2 class="section-title">The two datasets</h2>
+    <p class="section-deck">
+      Both come from the UCI Machine Learning Repository, both label
+      benign vs. malignant tumours, but they capture different
+      cytological signals at different granularities.
+    </p>
+  </div>
+
+  <div class="dataset-grid" id="dataset-cards"></div>
+</section>
+
+<!-- ============================ PERFORMANCE ============================ -->
+<section class="section" id="performance">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <h2 class="section-title">How much did GA help?</h2>
+    <p class="section-deck">
+      Five-fold cross-validation accuracy on the training split, with and
+      without GA-based feature selection. Hover any bar to see the exact
+      change. Toggle the dataset to compare.
+    </p>
+  </div>
+
+  <div class="ds-toggle" id="perf-ds-toggle">
+    <button data-ds="wdbc" class="active">WDBC · 569 × 30</button>
+    <button data-ds="original">Original · 699 × 9</button>
+  </div>
+
+  <div class="chart-card">
+    <canvas id="perf-chart"></canvas>
+  </div>
+
+  <div class="perf-table-wrap">
+    <table class="perf-table" id="perf-table"></table>
+  </div>
+</section>
+
+<!-- ============================ GA ============================ -->
+<section class="section" id="ga">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <h2 class="section-title">What the Genetic Algorithm did</h2>
+    <p class="section-deck">
+      Each chromosome is a binary mask over the feature columns. The GA
+      evolves this mask for 50 generations, judging fitness by 5-fold CV
+      accuracy. Below: convergence curves and how often each feature got picked.
+    </p>
+  </div>
+
+  <div class="ga-grid">
+    <div class="chart-card">
+      <div class="card-head">
+        <h3>Fitness convergence</h3>
+        <select id="ga-model-select"></select>
+      </div>
+      <canvas id="ga-chart"></canvas>
+      <p class="card-foot">
+        Best fitness rises monotonically — the elitism step keeps
+        the top individual across generations. Mean fitness is noisier;
+        it tracks population diversity.
+      </p>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head">
+        <h3>Feature pickrate <span class="card-meta" id="ga-feat-ds">WDBC</span></h3>
+        <div class="ds-toggle small" id="ga-ds-toggle">
+          <button data-ds="wdbc" class="active">WDBC</button>
+          <button data-ds="original">Original</button>
+        </div>
+      </div>
+      <div id="feature-bars"></div>
+      <p class="card-foot">
+        Percentage of the six classifiers whose GA run selected
+        each feature. High pickrate ⇒ the feature is useful regardless
+        of classifier family.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LIME ============================ -->
+<section class="section" id="lime">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <h2 class="section-title">LIME, one prediction at a time</h2>
+    <p class="section-deck">
+      LIME builds a local linear surrogate around a single prediction
+      and reports how each feature pushed the model toward benign or
+      malignant. Browse precomputed explanations on held-out test cases.
+    </p>
+  </div>
+
+  <div class="lime-controls">
+    <div class="control-group">
+      <label>Dataset</label>
+      <div class="ds-toggle" id="lime-ds-toggle">
+        <button data-ds="wdbc" class="active">WDBC</button>
+        <button data-ds="original">Original</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Classifier</label>
+      <select id="lime-model-select"></select>
+    </div>
+    <div class="control-group">
+      <label>Test instance</label>
+      <select id="lime-instance-select"></select>
+    </div>
+  </div>
+
+  <div class="lime-display" id="lime-display"></div>
+</section>
+
+<!-- ============================ LIVE DEMO ============================ -->
+<section class="section" id="demo">
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <h2 class="section-title">Try it yourself</h2>
+    <p class="section-deck">
+      Punch in feature values, pick a model, watch a fresh LIME explanation
+      get computed by the server. The form is pre-filled with realistic
+      medians; nudge any slider and re-run.
+    </p>
+  </div>
+
+  <div class="demo-grid">
+    <div class="demo-form chart-card">
+      <div class="card-head">
+        <h3>Inputs</h3>
+        <div class="demo-controls">
+          <select id="demo-ds-select">
+            <option value="wdbc">WDBC (30 features)</option>
+            <option value="original">Original (9 features)</option>
+          </select>
+          <select id="demo-model-select"></select>
+        </div>
+      </div>
+      <div id="feature-form"></div>
+      <div class="form-actions">
+        <button id="reset-btn" class="btn-ghost">Reset to medians</button>
+        <button id="benign-btn" class="btn-ghost">Benign sample</button>
+        <button id="malignant-btn" class="btn-ghost">Malignant sample</button>
+        <button id="predict-btn" class="btn-primary">Predict + Explain</button>
+      </div>
+    </div>
+
+    <div class="demo-output chart-card">
+      <div class="card-head"><h3>Result</h3></div>
+      <div id="demo-output-area">
+        <p class="empty-state">Adjust inputs on the left, then click Predict.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ METHOD ============================ -->
+<section class="section" id="method">
+  <div class="section-head">
+    <div class="section-num">06</div>
+    <h2 class="section-title">How this was built</h2>
+  </div>
+  <div class="method-grid">
+    <div class="method-cell">
+      <h4>Preprocessing</h4>
+      <p>Median imputation, z-score normalisation fit on the training fold only,
+        stratified 80/20 split, 5-fold CV inside that.</p>
+    </div>
+    <div class="method-cell">
+      <h4>Genetic Algorithm</h4>
+      <p>Population 40, 50 generations, crossover 0.85, mutation 0.05, tournament
+        selection, single-point crossover, elitism. Early stop after 10
+        stagnant generations. Fitness = mean CV accuracy.</p>
+    </div>
+    <div class="method-cell">
+      <h4>Classifiers</h4>
+      <p>Random Forest, XGBoost, Decision Tree, SVM (RBF), KNN, Naive Bayes —
+        hyper-parameters lifted directly from the paper's Table 6.</p>
+    </div>
+    <div class="method-cell">
+      <h4>LIME</h4>
+      <p>Local linear surrogate per prediction, 1500–5000 perturbations, 10
+        contributions per explanation. Fidelity = % of test instances where
+        surrogate and black-box agree on the class.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <span>BC-XAI</span>
+    <span>Reproduction of <em>Ansari et al., Evolutionary Intelligence 19:11 (2026)</em></span>
+    <span id="footer-runtime"></span>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
